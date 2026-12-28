@@ -555,7 +555,7 @@ table.sheet caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:
 .chipBtn:active{transform:translateY(2.5px) scale(.94);box-shadow:0 1px 3px rgba(0,0,0,.14),inset 0 1px 0 #fff}
 /* Selected choice: a soft sage wash with a sage ring, matching the
    name pills / option icons, instead of a solid black block. */
-.chipBtn.on{background:linear-gradient(180deg,#eef6e6,#d9ebc9);border-color:#88aa75;color:#2f4423;box-shadow:0 5px 12px rgba(102,140,84,.22),inset 0 1px 0 #fff,inset 0 0 0 1.5px #88aa75}
+.chipBtn.on{background:linear-gradient(180deg,#f3f9ec,#e3efd4);border-color:#a9c496;color:#2f4423;box-shadow:0 4px 10px rgba(102,140,84,.16),inset 0 1px 0 #fff}
 .roundChips{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2.5*var(--u))}
 .roundChips button{display:flex;flex-direction:column;align-items:center;gap:calc(.4*var(--u));padding:calc(2.4*var(--u)) calc(1*var(--u)) calc(2*var(--u));min-height:52px}
 .roundChips .suit{font-size:calc(3.8*var(--u));line-height:1;color:#88aa75}
@@ -573,8 +573,8 @@ table.sheet caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:
 .eightToggle{display:grid;grid-template-columns:1fr 1fr;gap:calc(1.4*var(--u));background:#e6e6eb;border:1.5px solid #dcdce2;padding:calc(1.4*var(--u));border-radius:99px;box-shadow:inset 0 2px 6px rgba(0,0,0,.1)}
 .eightToggle button{position:relative;overflow:hidden;border-radius:99px;font-size:calc(5.6*var(--u));line-height:.9;padding:calc(2.7*var(--u)) calc(2*var(--u)) calc(2.1*var(--u));min-height:48px;text-transform:uppercase;color:#7d7c80}
 .eightToggle button:active{transform:scale(.94)}
-.eightToggle button.on{background:linear-gradient(180deg,#eef6e6,#d9ebc9);color:#2f4423;box-shadow:0 4px 10px rgba(102,140,84,.25),inset 0 1px 0 #fff,inset 0 0 0 1.5px #88aa75}
-.eightToggle button.on.eightOn{background:linear-gradient(180deg,#d3e7bf,#b7d6a4);color:#2f4423;box-shadow:0 4px 10px rgba(102,140,84,.32),inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1.5px #7ba468}
+.eightToggle button.on{background:linear-gradient(180deg,#f3f9ec,#e3efd4);color:#2f4423;box-shadow:0 3px 8px rgba(102,140,84,.18),inset 0 1px 0 #fff}
+.eightToggle button.on.eightOn{background:linear-gradient(180deg,#e9f3dc,#d5e8c0);color:#2f4423;box-shadow:0 3px 8px rgba(102,140,84,.2),inset 0 1px 0 rgba(255,255,255,.7)}
 .modal{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9;padding:calc(6*var(--u))}
 .modalCard{background:#fff;border:1.5px solid #e6e6eb;border-radius:calc(8*var(--u));padding:calc(8*var(--u)) calc(6*var(--u));width:100%;text-align:center;animation:cardIn .35s ease both;box-shadow:0 22px 50px rgba(0,0,0,.35),inset 0 1px 0 #fff}
 .modalCard h2{font-size:calc(9.5*var(--u));margin:0 0 calc(3.5*var(--u));font-weight:400;text-transform:uppercase;line-height:.9}
@@ -1062,7 +1062,7 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
    beside the button, player rows become a 2x2 grid, game setup
    becomes three columns, champions put their actions in a row.
    --u follows the height here, so type stays in proportion. */
-@media(min-width:700px) and (min-aspect-ratio:1/1){
+@media(min-width:560px) and (min-aspect-ratio:1/1){
  .himalaya{height:calc(20*var(--u))}
  .btn,.btn2{max-width:calc(68*var(--u));margin-inline:auto;height:calc(13*var(--u));font-size:calc(5*var(--u))}
  .topbar .ctx{font-size:calc(3.4*var(--u))}
@@ -1209,6 +1209,227 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .modalCard p{font-size:max(14px,calc(2*var(--u)))}
  .ruleList li{font-size:max(13.5px,calc(1.9*var(--u)))}
  .underScore img{width:calc(12*var(--u));height:calc(13*var(--u))}
+}
+
+/* ============================================================
+   Wide-screen composition pass. The rearrangements above used
+   the width but left each screen's pieces pinned to opposite
+   edges or stretched to fill, so landscape phones showed a
+   character marooned far from its card, a headline far from
+   its character, selection pillars and a giant toggle, and —
+   where the stacked footer outgrew the short height — buttons
+   overlapping the scoreboard. Here every wide screen is one
+   centred composition: pieces sit next to each other, spare
+   height is split evenly around the whole group, selections
+   keep the portrait proportions, and the short-landscape tier
+   below compacts heights so nothing clips or overlaps.
+   ============================================================ */
+h1.round.roundSm{font-size:calc(10.5*var(--u))}
+h1.round.champTitle{font-size:calc(12*var(--u))}
+/* Portrait home keeps its exact flow: the title block dissolves
+   and flex order puts the hint back under the scoreboard. */
+.homeTitleBlock{display:contents}
+.homePaused .homeChars{order:1}
+.homePaused .homeTitle{order:2}
+.homePaused .homeSub{order:3}
+.homePaused .miniBoard{order:4}
+.homePaused .homeHint{order:5}
+.homePaused .homeFoot{order:6}
+@media(min-width:560px) and (min-aspect-ratio:1/1){
+ /* Home (plain): characters, title and actions centred as one
+    group instead of title pinned to the bottom edge. */
+ .screen.homePlain{align-content:center;grid-template-areas:"chars chars" "title foot";grid-template-rows:auto auto;row-gap:calc(3*var(--u))}
+ .homeTitleBlock{display:flex;flex-direction:column;grid-area:title;min-width:0;align-self:center}
+ .screen.homeScreen .homeTitleBlock>*{align-self:stretch}
+ .homePlain .homeChars{padding-top:0}
+ .homePlain .homeChars img{height:min(calc(23*var(--u)),23dvh)}
+ .homePlain .homeTitle{font-size:min(calc(24*var(--u)),24dvh);margin-top:0;padding-top:0}
+ .homePlain .homeSub{font-size:min(calc(8.8*var(--u)),8.5dvh);margin-top:calc(2*var(--u))}
+ .homePlain .homeFoot{align-self:center}
+ /* Paused home: title block left, scoreboard right, actions in
+    one row underneath — the old stacked footer (two buttons
+    plus chips) was taller than a landscape phone and rode up
+    over the board. Board rows are fixed-height so the board
+    can never spill into the footer. */
+ .screen.homePaused{align-content:center;grid-template-areas:"chars chars" "title board" "foot foot";grid-template-rows:auto auto auto;row-gap:calc(2.5*var(--u))}
+ .screen.homePaused .homeTitleBlock{align-self:stretch}
+ .screen.homePaused .homeChars{padding-top:0}
+ .screen.homePaused .homeChars img{height:min(calc(12.5*var(--u)),12.5dvh)}
+ .screen.homePaused .homeTitle.compact{font-size:min(calc(14.5*var(--u)),14.5dvh);margin-top:0;padding-top:0}
+ .screen.homePaused .homeSub.compact{font-size:calc(6*var(--u));margin-top:calc(1.5*var(--u))}
+ .screen.homePaused .homeHint{margin-top:auto;padding-top:calc(3*var(--u))}
+ .screen.homePaused .miniBoard{height:auto;align-self:center;gap:calc(1.6*var(--u));min-width:0}
+ .screen.homePaused .miniRow{flex:none;height:calc(12*var(--u));grid-template-columns:calc(11*var(--u)) minmax(0,1fr) calc(15*var(--u));gap:calc(2.5*var(--u));min-width:0}
+ .screen.homePaused .miniRow img{width:calc(10*var(--u));height:calc(11*var(--u));max-height:none}
+ .screen.homePaused .miniRow .pill{font-size:calc(2.7*var(--u));padding:calc(1.5*var(--u)) calc(2.2*var(--u))}
+ .screen.homePaused .miniTrack{height:calc(2.3*var(--u));margin-top:calc(1.2*var(--u))}
+ .screen.homePaused .miniScore{font-size:calc(6.2*var(--u))}
+ /* Entrance pops scale past the screen edges in wide layouts
+    (a score or chip briefly clipped), so wide entrances fade. */
+ .enter .miniRow,.enter .homeFoot>*,.enter .optCard{animation:fadeIn .45s ease both}
+ .enter .miniRow{animation-delay:calc(.25s + var(--i)*55ms)}
+ .enter .optCard{animation-delay:calc(.08s + var(--i)*.09s)}
+ .screen.homePaused .homeFoot{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;padding-top:0;gap:calc(2.5*var(--u))}
+ .screen.homePaused .homeFoot .btn,.screen.homePaused .homeFoot .btn2{flex:1 1 0;max-width:calc(62*var(--u));height:calc(11*var(--u));min-height:48px}
+ .screen.homePaused .homeFoot .linkRow{flex:none;flex-wrap:nowrap}
+ /* Setup: the stage is a centred poster of fixed proportion,
+    so headline, name box and character stay neighbours at
+    any width instead of hugging opposite edges. */
+ .setupStage{width:min(calc(118*var(--u)),100%);margin-inline:auto;height:calc(56*var(--u))}
+ .setupHead h1.big{font-size:calc(12*var(--u))}
+ .setupScreen .setupChar{right:calc(4*var(--u));top:calc(2*var(--u));width:calc(42*var(--u));height:calc(50*var(--u))}
+ .setupScreen .nameField{width:min(calc(64*var(--u)),56%)}
+ /* Game setup: each card's selection fills the card as stacked,
+    proportionate rows — rounds as three wide pills, dealers as
+    a 2x2 grid, made-8 as a vertical OFF/ON segment — instead
+    of stretched pillars or a giant horizontal pill. The
+    selected state is a soft sage wash, not a hard ring. */
+ .optCard{justify-content:flex-start}
+ .optHead{margin-bottom:calc(1.6*var(--u))}
+ .roundChips{flex:1;min-height:0;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:calc(2.2*var(--u))}
+ .roundChips button{flex-direction:row;align-items:center;justify-content:center;gap:calc(2.8*var(--u));height:auto;min-height:0;padding:calc(1.5*var(--u)) calc(3*var(--u))}
+ .roundChips .suit{font-size:calc(3.8*var(--u))}
+ .roundChips .num{font-size:calc(8*var(--u))}
+ .roundChips small{font-size:calc(2.6*var(--u))}
+ .dealerChips{flex:1;min-height:0;grid-template-rows:1fr 1fr}
+ .dealerChips button{height:auto;min-height:0;justify-content:center}
+ .eightToggle{flex:1;min-height:0;display:flex;flex-direction:column;height:auto;margin:0;border-radius:calc(6*var(--u));padding:calc(1.4*var(--u))}
+ .eightToggle button{flex:1;min-height:0;border-radius:calc(4.5*var(--u));font-size:calc(5.2*var(--u))}
+ /* Current / overall: a little more height for the chart, so
+    the bars read as bars even on a short screen. */
+ h1.round.roundSm{font-size:calc(9.5*var(--u));margin-top:0}
+ .col img{width:calc(13.5*var(--u));height:calc(15*var(--u))}
+ .chart .bar{height:max(calc(2.5*var(--u)),calc(var(--p,0)*(100% - calc(34*var(--u)))))}
+ /* Champions: character and card travel together, centred;
+    the card is compact enough to sit whole above the footer. */
+ .champSub{font-size:calc(5*var(--u));margin-top:calc(1*var(--u))}
+ h1.round.champTitle{font-size:calc(10*var(--u));margin-top:calc(.5*var(--u))}
+ .champSlide{grid-template-columns:auto minmax(0,calc(86*var(--u)));justify-content:center;column-gap:calc(5*var(--u));padding:0 calc(6*var(--u)) calc(1*var(--u))}
+ .champChar{width:calc(36*var(--u));height:calc(40*var(--u))}
+ .champCard{width:100%;padding:calc(4.5*var(--u)) calc(4*var(--u)) calc(3.5*var(--u))}
+ .champCard .title{font-size:calc(6.8*var(--u))}
+ .medalRow{margin-top:calc(1.4*var(--u));padding:calc(.5*var(--u)) 0}
+ .rankBadge{font-size:calc(8.8*var(--u))}
+ .medalRow .rankScore{font-size:calc(6.8*var(--u))}
+ .champName{font-size:calc(5.4*var(--u));margin-top:calc(1.2*var(--u))}
+ .champFoot{padding-top:calc(1.5*var(--u));width:min(100%,calc(150*var(--u)));margin-inline:auto}
+ .champFoot .btn,.historyBtn{height:calc(10.5*var(--u));min-height:48px}
+}
+
+/* ---- Medium-height wide (landscape tablet, small laptop):
+   Game Setup's cards are the tallest wide content, so trim
+   their heads and characters before they reach the footer. ---- */
+@media(min-width:560px) and (min-aspect-ratio:1/1) and (max-height:900px){
+ .optionsTitle{font-size:calc(8*var(--u));margin-top:calc(1*var(--u))}
+ .optBlock{margin-top:calc(2*var(--u))}
+ .optCard{padding:calc(2.6*var(--u)) calc(3*var(--u))}
+ .optIcon{width:calc(7*var(--u));height:calc(7*var(--u));font-size:calc(4.2*var(--u))}
+ .optLabel{font-size:calc(4.5*var(--u))}
+ .optSub{font-size:calc(2.2*var(--u))}
+ .optHead{margin-bottom:calc(1*var(--u))}
+ .dealerChips button{padding:calc(1.4*var(--u)) calc(1*var(--u));gap:calc(.7*var(--u))}
+ .dealerChips img{width:calc(7.2*var(--u));height:min(calc(7.8*var(--u)),8dvh)}
+ .dealerChips .pill{font-size:calc(2.1*var(--u));padding:calc(1*var(--u)) calc(1.6*var(--u))}
+ .dealerTag{font-size:calc(1.9*var(--u))}
+ .roundChips .num{font-size:calc(7*var(--u))}
+ .optionsFoot .btn{height:calc(11*var(--u))}
+}
+
+/* ---- Short landscape (landscape phone, browser chrome and
+   all): compact every fixed height so each screen fits whole
+   — no clipped names, no footer riding over content. ---- */
+@media(min-width:560px) and (min-aspect-ratio:1/1) and (max-height:520px){
+ #app{padding-top:max(env(safe-area-inset-top,0px),calc(2*var(--u)));padding-bottom:calc(calc(1.5*var(--u)) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .topbar{min-height:40px}
+ .backBtn{height:40px;min-height:40px;font-size:calc(4*var(--u))}
+ .homeBtn,.burgerBtn,.shareCircleBtn,.audioBtn,.homeInfoBtn,.restartBtn{min-width:40px;min-height:40px}
+ .homeBtn,.burgerBtn,.shareCircleBtn{width:40px;height:40px}
+ .menuItem{height:calc(12*var(--u));min-height:46px}
+ .foot{padding-top:calc(1.5*var(--u))}
+ .foot .btn,.foot .btn2{height:calc(10.5*var(--u));min-height:44px}
+ /* Home */
+ .screen.homePlain{row-gap:calc(2*var(--u))}
+ .homePlain .homeChars img{height:calc(20*var(--u))}
+ .homePlain .homeChars .pill{font-size:calc(3*var(--u));padding:calc(1.6*var(--u)) calc(1*var(--u))}
+ .homePlain .homeTitle{font-size:calc(22*var(--u))}
+ .homePlain .homeSub{font-size:calc(8*var(--u));margin-top:calc(1.5*var(--u))}
+ .homePlain .homeFoot{gap:calc(2.2*var(--u))}
+ .homePlain .homeFoot .btn{height:calc(11.5*var(--u));min-height:46px}
+ .homePlain .audioBtn,.homePlain .homeInfoBtn{width:calc(10*var(--u));height:calc(10*var(--u))}
+ .screen.homePaused{row-gap:calc(2*var(--u))}
+ .screen.homePaused .homeChars img{height:calc(10.5*var(--u))}
+ .screen.homePaused .homeChars .pill{font-size:calc(2.5*var(--u));padding:calc(1.3*var(--u)) calc(1*var(--u))}
+ .screen.homePaused .homeTitle.compact{font-size:calc(13*var(--u))}
+ .screen.homePaused .homeSub.compact{font-size:calc(5.4*var(--u))}
+ .screen.homePaused .homeHint{font-size:calc(2.5*var(--u))}
+ .screen.homePaused .miniRow{height:calc(10.5*var(--u))}
+ .screen.homePaused .miniRow img{width:calc(9*var(--u));height:calc(10*var(--u))}
+ .screen.homePaused .miniScore{font-size:calc(5.6*var(--u))}
+ .screen.homePaused .homeFoot .btn,.screen.homePaused .homeFoot .btn2{height:calc(10.5*var(--u));min-height:44px;font-size:calc(4.4*var(--u))}
+ .screen.homePaused .restartBtn,.screen.homePaused .audioBtn,.screen.homePaused .homeInfoBtn{width:calc(9.5*var(--u));height:calc(9.5*var(--u))}
+ /* Setup */
+ .setupStage{height:calc(52*var(--u))}
+ .setupHead{min-height:0}
+ .setupHead h1.big{font-size:calc(11*var(--u))}
+ .setupScreen .setupChar{width:calc(38*var(--u));height:calc(45*var(--u))}
+ .nameInput{height:calc(12*var(--u));min-height:46px;font-size:calc(6*var(--u))}
+ .setupScreen .dots{margin-top:calc(2.5*var(--u))}
+ .setupScreen .foot .btn{height:calc(10.5*var(--u));min-height:44px}
+ /* Game setup */
+ .optionsTitle{font-size:calc(7.5*var(--u));margin-top:calc(1*var(--u))}
+ .optBlock{gap:calc(2.2*var(--u));margin-top:calc(1.5*var(--u))}
+ .optCard{padding:calc(2.2*var(--u)) calc(2.4*var(--u))}
+ .optHead{gap:calc(2*var(--u));margin-bottom:calc(1.2*var(--u))}
+ .optIcon{width:calc(6.5*var(--u));height:calc(6.5*var(--u));min-width:32px;min-height:32px;font-size:calc(4*var(--u))}
+ .optLabel{font-size:calc(4.4*var(--u))}
+ .optSub{font-size:calc(2.1*var(--u))}
+ .roundChips{gap:calc(1.8*var(--u))}
+ .roundChips button{gap:calc(2.2*var(--u));padding:calc(1*var(--u)) calc(2*var(--u))}
+ .roundChips .suit{font-size:calc(3.2*var(--u))}
+ .roundChips .num{font-size:calc(6.5*var(--u))}
+ .roundChips small{font-size:calc(2.2*var(--u))}
+ .dealerChips{gap:calc(1.8*var(--u))}
+ .dealerChips button{padding:calc(1.2*var(--u)) calc(1*var(--u));gap:calc(.6*var(--u))}
+ .dealerChips img{width:calc(6.2*var(--u));height:calc(6.8*var(--u))}
+ .dealerChips .pill{font-size:calc(2*var(--u));padding:calc(1*var(--u)) calc(1.4*var(--u))}
+ .dealerTag{font-size:calc(1.9*var(--u))}
+ .eightToggle{border-radius:calc(5*var(--u));padding:calc(1.2*var(--u))}
+ .eightToggle button{font-size:calc(4.6*var(--u));border-radius:calc(3.8*var(--u))}
+ .optionsFoot .btn{height:calc(10.5*var(--u));min-height:44px}
+ /* Round screens */
+ h1.round{font-size:calc(9*var(--u))}
+ .sub{font-size:calc(4.8*var(--u));margin-top:calc(1*var(--u))}
+ .rows{gap:calc(2*var(--u));margin-top:calc(1.2*var(--u));padding:calc(1*var(--u)) 0}
+ .row{padding:calc(1.4*var(--u)) calc(3*var(--u)) calc(1.4*var(--u)) calc(2*var(--u))}
+ .row>img{width:calc(13*var(--u));height:calc(14.5*var(--u))}
+ .currentScreen .row>img,.previewScreen .row>img{width:calc(14*var(--u));height:calc(15.5*var(--u))}
+ .box{height:calc(10.5*var(--u));min-height:42px}
+ .editPair .box{height:calc(8.5*var(--u));min-height:36px}
+ .editPair .step{margin-top:calc(.6*var(--u))}
+ .editPair .step button{width:calc(6*var(--u));height:calc(6*var(--u));min-width:28px;min-height:28px}
+ .toggle button{font-size:calc(4.6*var(--u));padding:calc(1.5*var(--u)) calc(2*var(--u)) calc(1.1*var(--u))}
+ .overallTools{margin-top:calc(1*var(--u))}
+ .flipBtn{height:38px;min-height:38px}
+ .col img{width:calc(11.5*var(--u));height:calc(12.5*var(--u))}
+ .col .pill{font-size:calc(2.5*var(--u));padding:calc(1.4*var(--u)) calc(1.8*var(--u));margin-top:calc(1*var(--u))}
+ .chart .bar{margin-top:calc(1.2*var(--u));height:max(calc(2.5*var(--u)),calc(var(--p,0)*(100% - calc(29*var(--u)))))}
+ .col .score{font-size:calc(5*var(--u));margin-top:calc(1*var(--u));padding:calc(1.1*var(--u)) 0 calc(.4*var(--u))}
+ /* Champions */
+ .champSub{font-size:calc(4.2*var(--u))}
+ h1.round.champTitle{font-size:calc(8.5*var(--u))}
+ .champChar{width:calc(30*var(--u));height:calc(33*var(--u))}
+ .champCard{padding:calc(3.5*var(--u)) calc(3.5*var(--u)) calc(3*var(--u))}
+ .champCard .title{font-size:calc(6*var(--u))}
+ .rankBadge{font-size:calc(7.5*var(--u))}
+ .medalRow .rankScore{font-size:calc(6*var(--u))}
+ .champName{font-size:calc(4.8*var(--u))}
+ .champFoot .btn,.historyBtn{height:calc(10*var(--u));min-height:44px}
+ /* Popups fit the short height and scroll inside if needed. */
+ .modal{padding:calc(3*var(--u)) calc(6*var(--u))}
+ .modalCard{max-height:100%;overflow-y:auto;padding:calc(4.5*var(--u)) calc(5*var(--u))}
+ .modalCard h2{font-size:calc(7.5*var(--u))}
+ .bidChoices{gap:calc(2*var(--u));margin-top:calc(3.5*var(--u))}
+ .bidChoice{min-height:calc(13*var(--u));padding:calc(2.5*var(--u)) calc(3.5*var(--u))}
 }
 </style></head>
 <body><noscript><h1>Call Break Scorekeeper</h1><p>Free online Call Break score tracker and score calculator for the 4-player card game. Calculate points from bids and tricks won, track scores round by round, and handle low-bid rules, tiebreakers, an overall graph and table, and champions — a simple call break calculator instead of pen and paper. Enable JavaScript to play.</p></noscript><div class="deckBg" id="deckBg" aria-hidden="true"></div><main id="app"></main>
@@ -1400,7 +1621,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function dots(n,on,act){var h='<div class="dots">';for(var i=0;i<n;i++){h+=act?'<button data-act="'+act+'" data-i="'+i+'" aria-label="go '+(i+1)+'"'+(i===on?' aria-current="true"':'')+'><i class="'+(i===on?'on':'')+'"></i></button>':'<i class="'+(i===on?'on':'')+'"></i>'}return h+'</div>'}
 var popKey='';var stepKey='';var capPlayer=0;
 function rowHTML(i,midHTML,boxHTML,stepHTML,active){
- return '<div class="row'+(active?' active':'')+'"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt="'+CHARS[i]+' character"><div class="mid">'+midHTML+'</div>'+boxHTML+'<div>'+(stepHTML||'')+'</div></div>'}
+ return '<div class="row'+(active?' active':'')+'"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt="'+CHARS[i]+' character"><div class="mid">'+midHTML+'</div>'+boxHTML+'<div>'+(stepHTML||'')+'</div></div>'}
 function stepHTML(kind,i){return '<div class="step"><button class="stepUp'+(stepKey==='inc'+kind+i?' stepped':'')+'" data-act="inc" data-kind="'+kind+'" data-i="'+i+'" aria-label="increase"><span class="tri up"></span></button><button class="stepDown'+(stepKey==='dec'+kind+i?' stepped':'')+'" data-act="dec" data-kind="'+kind+'" data-i="'+i+'" aria-label="decrease"><span class="tri down"></span></button></div>'}
 function displayName(i){var n=(S.names[i]||'').trim();return n?n.toUpperCase():CHARNAMES[i]}
 function pill(i){return '<span class="pill">'+esc(displayName(i))+'</span>'}
@@ -1412,7 +1633,7 @@ function pill(i){return '<span class="pill">'+esc(displayName(i))+'</span>'}
    Totals are ruled off in the footer. */
 function sheetHTML(t){
  var rows=Math.max(S.roundsTotal,S.rounds.length),h='<div class="sheetWrap rows'+rows+(flipAnim?' flipIn':'')+'"><table class="sheet"><caption>Scores by round</caption><colgroup><col class="roundCol"><col class="playerCol"><col class="playerCol"><col class="playerCol"><col class="playerCol"></colgroup><thead><tr><th class="roundCol" aria-label="Round"></th>';
- for(var i=0;i<4;i++)h+='<th scope="col"><img src="'+ASSETS[CHARS[i]]+'\" alt="">'+pill(i)+'</th>';
+ for(var i=0;i<4;i++)h+='<th scope="col"><img src="'+ASSETS[CHARS[i]]+'" alt="">'+pill(i)+'</th>';
  h+='</tr></thead><tbody>';
  for(var r=0;r<rows;r++){
   var rd=S.rounds[r],live=!rd&&S.cur&&S.cur.round===r;
@@ -1684,7 +1905,7 @@ function playCardHTML(card,state,i){
 }
 function tieSlotHTML(p,inner,cls,tag){
  return '<div class="tieSlot'+(cls?' '+cls:'')+'" style="--d:'+(p*0.35)+'s">'
-  +'<img src="'+ASSETS[CHARS[p]]+'\" alt="'+CHARS[p]+' character">'+pill(p)
+  +'<img src="'+ASSETS[CHARS[p]]+'" alt="'+CHARS[p]+' character">'+pill(p)
   +(inner||'')+(tag?'<span class="tieTag">'+tag+'</span>':'')+'</div>';
 }
 function coinHTML(face,landed){
@@ -1777,16 +1998,16 @@ function tiebreakHTML(){
   if(tb2&&tb2.method==='shared'){
    head='<h2 id="tieTitle">Joint '+(rank===0?'champions':place)+'!</h2><p>'+esc(tieNames(leaders))+' share '+(rank===0?'the title':place)+' at '+fmt(t[leaders[0]])+'.</p>';
    body='<div class="tieSharedChars">'+leaders.map(function(p){
-     return '<img style="--d:'+(p*0.35)+'s" src="'+ASSETS[CHARS[p]]+'\" alt="'+CHARS[p]+' character">';
+     return '<img style="--d:'+(p*0.35)+'s" src="'+ASSETS[CHARS[p]]+'" alt="'+CHARS[p]+' character">';
     }).join('')+'</div><div class="tieWinName">★ '+esc(tieNames(leaders))+' ★</div>';
   }else if(tb2&&tb2.method==='coin'){
    head='<h2 id="tieTitle">'+esc(displayName(tb2.winner))+(rank===0?' wins!':' takes '+place+'!')+'</h2><p>It landed <strong>'+(tb2.detail.face==='tails'?'tails':'heads')+'</strong>.</p>';
    body=coinHTML(tb2.detail.face,true)
-    +'<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'\" alt="'+CHARS[tb2.winner]+' character">'
+    +'<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'" alt="'+CHARS[tb2.winner]+' character">'
     +'<div class="tieWinName">★ '+esc(displayName(tb2.winner))+' ★</div>';
   }else if(tb2){
    head='<h2 id="tieTitle">'+esc(displayName(tb2.winner))+(rank===0?' wins!':' takes '+place+'!')+'</h2><p>'+esc(tiebreakSummary(tb2,rank))+'.</p>';
-   body='<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'\" alt="'+CHARS[tb2.winner]+' character">'
+   body='<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'" alt="'+CHARS[tb2.winner]+' character">'
     +'<div class="tieWinName">★ '+esc(displayName(tb2.winner))+' ★</div>';
   }else{head='<h2 id="tieTitle">Tied for '+place+'!</h2><p>Pick how to break it.</p>';body='';}
   body+=tieResultActionsHTML();
@@ -1914,12 +2135,17 @@ function render(){
  if(S.screen==='home'){
   var t=totals(),prog=inProgress(),mx=Math.max.apply(null,t.concat([10]));
   var roundNo=S.cur?S.cur.round+1:Math.min(S.rounds.length+1,S.roundsTotal);
-  h=scr+'<div class="homeChars">'+CHARS.map(function(c,i){return '<button type="button" class="homeChar" data-act="charPop" data-i="'+i+'" style="--i:'+i+';--d:'+(i*0.3)+'s;--r:'+[-7,6,-5,7][i]+'deg" aria-label="Make '+CHARNAMES[i]+' jump"><img src="'+ASSETS[c]+'\" alt="'+c+' character"><span class="charName"><span class="pill">'+CHARNAMES[i]+'</span></span></button>'}).join('')+'</div>'
-  +'<h1 class="homeTitle'+(prog?' compact':'')+'"><span class="titleLine tl1">CALL</span><span class="titleLine tl2">BREAK</span></h1><div class="sub homeSub'+(prog?' compact':'')+'">Scorekeeper</div>';
+  h=scr+'<div class="homeChars">'+CHARS.map(function(c,i){return '<button type="button" class="homeChar" data-act="charPop" data-i="'+i+'" style="--i:'+i+';--d:'+(i*0.3)+'s;--r:'+[-7,6,-5,7][i]+'deg" aria-label="Make '+CHARNAMES[i]+' jump"><img src="'+ASSETS[c]+'" alt="'+c+' character"><span class="charName"><span class="pill">'+CHARNAMES[i]+'</span></span></button>'}).join('')+'</div>'
+  /* Title, subtitle and (when paused) the progress hint travel as one
+     block: display:contents in portrait, where flex order below keeps
+     the hint under the board exactly as before, and a real flex column
+     in wide layouts, where it sits beside the board as one group. */
+  +'<div class="homeTitleBlock"><h1 class="homeTitle'+(prog?' compact':'')+'"><span class="titleLine tl1">CALL</span><span class="titleLine tl2">BREAK</span></h1><div class="sub homeSub'+(prog?' compact':'')+'">Scorekeeper</div>'
+  +(prog?'<div class="hint homeHint">'+(matchDone()?'Match finished · '+S.rounds.length+' rounds':'Round '+roundNo+' of '+S.roundsTotal+' in progress')+'</div>':'')
+  +'</div>';
   if(prog){
    h+='<div class="miniBoard">'+t.map(function(v,i){var w=v>0?Math.max(6,v/mx*100):0;
-    return '<div class="miniRow" style="--i:'+i+';--r:'+[-4,3,-3,4][i]+'deg"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt=""><div class="miniMid">'+pill(i)+'<div class="miniTrack"><div class="miniFill" style="width:'+w+'%;background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div></div></div><div class="miniScore" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>'
-   +'<div class="hint homeHint">'+(matchDone()?'Match finished · '+S.rounds.length+' rounds':'Round '+roundNo+' of '+S.roundsTotal+' in progress')+'</div>';
+    return '<div class="miniRow" style="--i:'+i+';--r:'+[-4,3,-3,4][i]+'deg"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt=""><div class="miniMid">'+pill(i)+'<div class="miniTrack"><div class="miniFill" style="width:'+w+'%;background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div></div></div><div class="miniScore" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>';
   }
   h+=foot(
     (prog?'<button class="btn" data-act="continueGame">'+(matchDone()?(continueTarget()==='champions'?'See champions':'Continue · Final scores'):'Continue · Round '+roundNo)+'</button><button class="btn2" data-act="newGameAsk">New game</button>'
@@ -1933,7 +2159,7 @@ function render(){
   +'<div class="setupWrap"><div class="setupStage">'
   +'<div class="setupHead"><h1 class="big">PLEASE<br>CHOOSE<br>PLAYER<br><span class="nameLine">NAME<span class="badge" id="setupBadge" style="background:'+BADGE_STYLE[S.setupStep][0]+';color:'+BADGE_STYLE[S.setupStep][1]+'">'+st.badge+'</span></span></h1></div>'
   +'<div class="setupTrack" id="setupTrack" role="region" aria-label="Players — swipe to choose">'
-  +SETUP.map(function(su,i){return '<div class="setupSlide" aria-label="Player '+(i+1)+' of 4, '+su.badge+'"><img class="setupChar" draggable="false" src="'+ASSETS[su.char]+'\" alt="'+su.char+' character"><div class="nameField"><input class="nameInput" data-player="'+i+'" value="'+esc(S.names[su.p]||'')+'" maxlength="12" placeholder="NAME" autocomplete="off" autocapitalize="characters" enterkeyhint="next" aria-label="player '+(i+1)+' name"></div></div>'}).join('')
+  +SETUP.map(function(su,i){return '<div class="setupSlide" aria-label="Player '+(i+1)+' of 4, '+su.badge+'"><img class="setupChar" draggable="false" src="'+ASSETS[su.char]+'" alt="'+su.char+' character"><div class="nameField"><input class="nameInput" data-player="'+i+'" value="'+esc(S.names[su.p]||'')+'" maxlength="12" placeholder="NAME" autocomplete="off" autocapitalize="characters" enterkeyhint="next" aria-label="player '+(i+1)+' name"></div></div>'}).join('')
   +'</div></div>'
   +dots(4,S.setupStep,'setupDot')+'</div>'
   +foot('<button class="btn" data-act="setupNext">NEXT</button>')+'</div>';
@@ -1946,7 +2172,7 @@ function render(){
   +'<div class="optCard" style="--i:0"><div class="optHead"><span class="optIcon">↻</span><div><div class="optLabel">Rounds</div><div class="optSub">Match length</div></div></div>'
   +'<div class="roundChips">'+[3,5,10].map(function(n,k){return '<button class="chipBtn'+(S.roundsTotal===n?' on':'')+'" data-act="rounds" data-i="'+n+'" aria-pressed="'+(S.roundsTotal===n)+'"><span class="suit">'+['♠','♥','♦'][k]+'</span><span class="num">'+n+'</span><small>Rounds</small></button>'}).join('')+'</div></div>'
   +'<div class="optCard" style="--i:1"><div class="optHead"><span class="optIcon">♛</span><div><div class="optLabel">First dealer</div><div class="optSub">Deals round one · calls last</div></div></div>'
-  +'<div class="dealerChips">'+[0,1,2,3].map(function(i){return '<button class="chipBtn'+(S.dealer===i?' on':'')+'" data-act="dealer" data-i="'+i+'" aria-pressed="'+(S.dealer===i)+'" aria-label="'+esc(displayName(i))+' deals first"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt="">'+pill(i)+'<span class="dealerTag">♛ Dealer</span></button>'}).join('')+'</div></div>'
+  +'<div class="dealerChips">'+[0,1,2,3].map(function(i){return '<button class="chipBtn'+(S.dealer===i?' on':'')+'" data-act="dealer" data-i="'+i+'" aria-pressed="'+(S.dealer===i)+'" aria-label="'+esc(displayName(i))+' deals first"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt="">'+pill(i)+'<span class="dealerTag">♛ Dealer</span></button>'}).join('')+'</div></div>'
   +'<div class="optCard" style="--i:2"><div class="optHead"><span class="optIcon">8</span><div><div class="optLabel">Made 8 wins match</div><div class="optSub">Make an 8 call, win instantly</div></div></div>'
   +'<div class="eightToggle"><button class="'+(!S.eightWins?'on':'')+'" data-act="eight" data-i="0" aria-pressed="'+(!S.eightWins)+'">OFF</button><button class="eightOn'+(S.eightWins?' on':'')+'" data-act="eight" data-i="1" aria-pressed="'+S.eightWins+'">ON</button></div></div>'
   +'</div>'
@@ -1986,7 +2212,7 @@ function render(){
   var primaryBtn=S.cur?'<button class="btn" data-act="finRound">FINISH ROUND</button>'
    :'<button class="btn" data-act="afterOverall">'+(matchDone()?'SEE THE CHAMPIONS':'NEXT')+'</button>';
   h=scr+backBar('Round '+rr+' of '+S.roundsTotal)
-  +'<h1 class="round" style="font-size:calc(10.5*var(--u))">ROUND '+rr+'</h1>'
+  +'<h1 class="round roundSm">ROUND '+rr+'</h1>'
   +'<div class="toggle"><button class="'+(S.screen==='current'?'on':'')+'" data-act="tab" data-i="current">CURRENT</button><button class="'+(S.screen==='overall'?'on':'')+'" data-act="tab" data-i="overall">OVERALL</button></div><div class="rule"></div>';
   if(S.screen==='current'){
    h+='<div class="rows">';
@@ -2002,7 +2228,7 @@ function render(){
       ?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 4v16M15.5 4v16"/></svg>Table'
       :'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Graph')
     +'</button></div>';
-   if(toTable)h+='<div class="chart'+(flipAnim?' flipIn':'')+'">'+t3.map(function(v,i){var bp=v>0?(18+v/mx2*58)/76:5/76;return '<div class="col"><div class="spacer"></div><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt="'+CHARS[i]+' character">'+pill(i)+'<div class="bar" style="--p:'+bp+';background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div><div class="score" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>';
+   if(toTable)h+='<div class="chart'+(flipAnim?' flipIn':'')+'">'+t3.map(function(v,i){var bp=v>0?(18+v/mx2*58)/76:5/76;return '<div class="col"><div class="spacer"></div><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt="'+CHARS[i]+' character">'+pill(i)+'<div class="bar" style="--p:'+bp+';background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div><div class="score" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>';
    else h+=sheetHTML(t3);
    flipAnim=false;
    h+=foot(primaryBtn,
@@ -2013,7 +2239,7 @@ function render(){
   var e=S.edit;
   h=scr+backBar('Edit round')+'<h1 class="round">ROUND '+(e.idx+1)+'</h1><div class="sub">Edit calls · tricks</div><div class="rows">';
   for(var k=0;k<4;k++){
-   h+='<div class="row" style="grid-template-columns:calc(15*var(--u)) minmax(0,1fr) calc(34*var(--u))"><img style="--d:'+(k*0.35)+'s;width:calc(15*var(--u));height:calc(17*var(--u))" src="'+ASSETS[CHARS[k]]+'\" alt="'+CHARS[k]+' character"><div class="mid">'+pill(k)+'<div class="tag">Call · Won</div></div>'
+   h+='<div class="row" style="grid-template-columns:calc(15*var(--u)) minmax(0,1fr) calc(34*var(--u))"><img style="--d:'+(k*0.35)+'s;width:calc(15*var(--u));height:calc(17*var(--u))" src="'+ASSETS[CHARS[k]]+'" alt="'+CHARS[k]+' character"><div class="mid">'+pill(k)+'<div class="tag">Call · Won</div></div>'
    +'<div class="editPair"><div><div class="box small'+(popKey==='ecalls'+k?' pop':'')+'">'+e.calls[k]+'</div>'+stepHTML('ecalls',k)+'</div><div><div class="box small'+(popKey==='ewon'+k?' pop':'')+'">'+e.won[k]+'</div>'+stepHTML('ewon',k)+'</div></div></div>';
   }
   var et=e.won.reduce(function(a,b){return a+b},0);
@@ -2027,7 +2253,7 @@ function render(){
      tie below to reopen it whenever the table is ready. */
   if(state5.pending.length&&!S.modal&&tiePromptedKey!==champKey())openTiebreak();
   h=scr+backBar('',shareCircleHTML())
-  +'<div class="sub">THis Game’s</div><h1 class="round" style="font-size:calc(12*var(--u))">CHAMPIONS!</h1>'
+  +'<div class="sub champSub">THis Game’s</div><h1 class="round champTitle">CHAMPIONS!</h1>'
   +(state5.nodes.length?'<div class="tieStrips">'+state5.nodes.map(function(node){
      return node.result
       ?'<div class="tieStrip"><span>★ '+esc(tiebreakSummary(node.result,node.rank))+'</span><button data-act="tieRedo" data-node="'+node.id+'" aria-label="Change the tied-for-'+ordinal(node.rank)+' tiebreak result"><span aria-hidden="true">↻</span> Redo</button></div>'
@@ -2038,7 +2264,7 @@ function render(){
     var rank=state5.ranks[p];
     var joint=rank===0&&order.filter(function(q){return state5.ranks[q]===0}).length>1;
     var title=joint?'JOINT CHAMPION':RANK_TITLES[rank];
-    return '<div class="champSlide" aria-label="Rank '+(rank+1)+', '+title+', '+esc(displayName(p))+', '+fmt(t5[p])+'"><img class="champChar" draggable="false" src="'+ASSETS[CHARS[p]]+'\" alt="'+CHARS[p]+' character"><div class="champCard"><div class="title">'+title+'</div><div class="medalRow"><span class="rankBadge'+(rank===3?' socks':'')+'" role="img" aria-label="'+['gold medal','silver medal','bronze medal','socks'][rank]+'">'+RANK_BADGES[rank]+'</span><span class="rankScore" data-champ-score="'+t5[p]+'">'+fmt(t5[p])+'</span></div><div class="champName">'+esc(displayName(p))+'</div></div></div>'}).join('')
+    return '<div class="champSlide" aria-label="Rank '+(rank+1)+', '+title+', '+esc(displayName(p))+', '+fmt(t5[p])+'"><img class="champChar" draggable="false" src="'+ASSETS[CHARS[p]]+'" alt="'+CHARS[p]+' character"><div class="champCard"><div class="title">'+title+'</div><div class="medalRow"><span class="rankBadge'+(rank===3?' socks':'')+'" role="img" aria-label="'+['gold medal','silver medal','bronze medal','socks'][rank]+'">'+RANK_BADGES[rank]+'</span><span class="rankScore" data-champ-score="'+t5[p]+'">'+fmt(t5[p])+'</span></div><div class="champName">'+esc(displayName(p))+'</div></div></div>'}).join('')
   +'</div>'
   +foot(dots(4,S.champ,'champDot')+'<button class="btn" data-act="rematchAsk">Rematch</button>',
     '<button class="historyBtn" data-act="gameHistory" aria-label="Game history — this game’s score table"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 4v16M15.5 4v16"/></svg>Game history</button>'
@@ -2049,7 +2275,7 @@ function render(){
  if(S.modal==='tricksCap'){
   /* Blocked increase: gamified popup, dismiss via GOT IT or tapping anywhere. */
   var capTot=(S.edit?S.edit.won:(S.cur?S.cur.won:[13])).reduce(function(a,b){return a+b},0);
-  h+='<div class="modal" data-act="modalNo"><div class="modalCard capCard" role="alertdialog" aria-label="Too many tricks, '+capTot+' of 13"><img class="capChar" src="'+ASSETS[CHARS[capPlayer]]+'\" alt=""><h2>Too many tricks!</h2><div class="capTotal" aria-hidden="true">'+capTot+' / 13</div><button class="btn" data-act="modalNo">Got it</button></div></div>'}
+  h+='<div class="modal" data-act="modalNo"><div class="modalCard capCard" role="alertdialog" aria-label="Too many tricks, '+capTot+' of 13"><img class="capChar" src="'+ASSETS[CHARS[capPlayer]]+'" alt=""><h2>Too many tricks!</h2><div class="capTotal" aria-hidden="true">'+capTot+' / 13</div><button class="btn" data-act="modalNo">Got it</button></div></div>'}
  else if(S.modal==='lowBids'&&S.cur){
   /* Low bids: the title states the total, then one card per option
      with its consequence on one line. Exactly 9 offers all three —
@@ -2078,7 +2304,7 @@ function render(){
   var firstMinus=firstMinuses();
   h+='<div class="modal"><div class="modalCard allUnderCard" role="alertdialog" aria-modal="true" aria-labelledby="allUnderTitle" aria-describedby="allUnderDesc"><h2 id="allUnderTitle">All players underbid!</h2>'
   +'<p id="allUnderDesc">Every player has missed a call at least once — all four now have a minus score. Continue this match, or restart it?</p>'
-  +'<div class="underScores">'+[0,1,2,3].map(function(i){var m=firstMinus[i]||{round:S.rounds.length-1,score:0};return '<div class="underScore"><img src="'+ASSETS[CHARS[i]]+'\" alt="">'+pill(i)+'<span class="underVal">'+fmt(m.score)+'</span><span class="underRound">Round '+(m.round+1)+'</span></div>'}).join('')+'</div>'
+  +'<div class="underScores">'+[0,1,2,3].map(function(i){var m=firstMinus[i]||{round:S.rounds.length-1,score:0};return '<div class="underScore"><img src="'+ASSETS[CHARS[i]]+'" alt="">'+pill(i)+'<span class="underVal">'+fmt(m.score)+'</span><span class="underRound">Round '+(m.round+1)+'</span></div>'}).join('')+'</div>'
   +'<div class="bidChoices">'
   +'<button class="bidChoice continueMatch" data-act="allUnderbidContinue"><span class="bidChoiceIcon" aria-hidden="true">→</span><span class="bidChoiceText"><span class="bidChoiceLabel">Continue match</span><span class="bidChoiceSub">Keep these scores · Round '+(S.rounds.length+1)+' next</span></span></button>'
   +'<button class="bidChoice restartMatch" data-act="allUnderbidRestart"><span class="bidChoiceIcon" aria-hidden="true">↻</span><span class="bidChoiceText"><span class="bidChoiceLabel">Restart match</span><span class="bidChoiceSub">Same players &amp; settings · Round 1</span></span></button>'

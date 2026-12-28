@@ -185,7 +185,14 @@ h1.round{font-size:calc(15.5*var(--u));line-height:.88;margin:calc(1.5*var(--u))
 .homeChars img{width:100%;height:calc(26.5*var(--u));object-fit:contain;animation:floaty 2.8s ease-in-out infinite;animation-delay:var(--d,0s)}
 .homeChar .charName{display:block;margin-top:calc(2*var(--u))}
 .homeChars .pill{display:block;text-align:center;padding-left:calc(1*var(--u));padding-right:calc(1*var(--u))}
-.homeTitle{font-size:calc(32.5*var(--u));line-height:.86;text-align:center;margin:calc(8.5*var(--u)) 0 0;font-weight:400;text-transform:uppercase}
+/* BREAK is 3.07em wide in Mind Boggle, so at 32.5u on a portrait
+   phone (u = 1dvw) it measured ~100dvw against an 88u content
+   column: wider than its line box, it overflowed to the right and
+   the K clipped off-screen. The 28.5dvw cap keeps BREAK inside
+   the column (advance ~87dvw) so CALL / BREAK centre with equal
+   margins; on wide screens 32.5u is smaller and wins, unchanged.
+   The same cap rides on every homeTitle override below. */
+.homeTitle{font-size:min(calc(32.5*var(--u)),28.5dvw);line-height:.86;text-align:center;margin:calc(8.5*var(--u)) 0 0;font-weight:400;text-transform:uppercase}
 .homeTitle.compact{font-size:calc(21.5*var(--u));margin-top:calc(6*var(--u))}
 .homeSub{font-size:calc(11.2*var(--u));margin-top:calc(3.5*var(--u))}
 .homeSub.compact{font-size:calc(7.7*var(--u));margin-top:calc(2*var(--u))}
@@ -827,7 +834,7 @@ table.sheet caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:
  .champChar{width:calc(38*var(--u));height:calc(40*var(--u))}
  .champCard{padding:calc(10*var(--u)) calc(4*var(--u)) calc(5*var(--u))}
  .homeChars img{height:calc(23*var(--u))}
- .homeTitle{font-size:calc(28.5*var(--u))}
+ .homeTitle{font-size:min(calc(28.5*var(--u)),28.5dvw)}
  .homeSub{font-size:calc(9.9*var(--u))}
 }
 /* Paused home (Continue / See champions): the whole scoreboard must
@@ -917,7 +924,7 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .homePlain .homeChars{gap:calc(1.5*var(--u));padding-top:calc(4*var(--u))}
  .homePlain .homeChars img{width:118%;margin-left:-9%;height:min(calc(34*var(--u)),18dvh)}
  .homePlain .homeChars .pill{font-size:calc(3.6*var(--u));padding:calc(2.4*var(--u)) calc(1*var(--u))}
- .homePlain .homeTitle{font-size:min(calc(29*var(--u)),14dvh)}
+ .homePlain .homeTitle{font-size:min(calc(29*var(--u)),14dvh,28.5dvw)}
  .homePlain .homeSub{font-size:min(calc(10.8*var(--u)),5.2dvh);margin-top:calc(4*var(--u))}
  .homePlain .homeFoot{gap:calc(4*var(--u))}
  .homePlain .homeFoot .btn{height:min(calc(17*var(--u)),8.5dvh);font-size:calc(5.4*var(--u))}
@@ -987,7 +994,7 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .menuItem{width:calc(50*var(--u));height:calc(13*var(--u))}
  .homePlain .homeChars img{height:calc(26*var(--u))}
  .homePlain .homeChars .pill{font-size:calc(3.6*var(--u));max-width:calc(24*var(--u));margin-inline:auto}
- .homePlain .homeTitle{font-size:calc(29.5*var(--u))}
+ .homePlain .homeTitle{font-size:min(calc(29.5*var(--u)),28.5dvw)}
  .homePlain .homeSub{font-size:calc(10.8*var(--u))}
  .homePlain .homeFoot .btn{height:calc(14.5*var(--u));font-size:calc(5.2*var(--u))}
  .screen.homePaused .homeChars img{height:calc(22*var(--u))}
@@ -1080,8 +1087,12 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .homeScreen .homeFoot{grid-area:foot;align-self:center;margin:0;padding:0;width:100%}
  .homePlain .homeChars img{height:calc(21*var(--u))}
  .homePlain .homeChars .pill{font-size:calc(3.4*var(--u));max-width:calc(26*var(--u));margin-inline:auto}
- .homePlain .homeTitle{font-size:calc(23.5*var(--u))}
- .homePlain .homeSub{font-size:calc(8.6*var(--u));margin-top:calc(3*var(--u))}
+ /* Title sits in the 1.05fr column (~52.5dvw - 9.45u wide); the
+    dvw cap keeps BREAK (3.07em) and SCOREKEEPER (6.44em) inside
+    it on squarish landscape windows, centred, instead of
+    overflowing right. Wide screens never reach the cap. */
+ .homePlain .homeTitle{font-size:min(calc(23.5*var(--u)),calc(16.9dvw - 3*var(--u)))}
+ .homePlain .homeSub{font-size:min(calc(8.6*var(--u)),calc(6.2dvw - 1.1*var(--u)));margin-top:calc(3*var(--u))}
  .homePlain .homeFoot .btn{max-width:calc(84*var(--u));height:calc(13.5*var(--u));font-size:calc(5.2*var(--u))}
  .homePlain .audioBtn,.homePlain .homeInfoBtn{width:calc(11*var(--u));height:calc(11*var(--u))}
  /* Paused home: title left, mini scoreboard right, actions below. */
@@ -1243,8 +1254,8 @@ h1.round.champTitle{font-size:calc(12*var(--u))}
  .screen.homeScreen .homeTitleBlock>*{align-self:stretch}
  .homePlain .homeChars{padding-top:0}
  .homePlain .homeChars img{height:min(calc(23*var(--u)),23dvh)}
- .homePlain .homeTitle{font-size:min(calc(24*var(--u)),24dvh);margin-top:0;padding-top:0}
- .homePlain .homeSub{font-size:min(calc(8.8*var(--u)),8.5dvh);margin-top:calc(2*var(--u))}
+ .homePlain .homeTitle{font-size:min(calc(24*var(--u)),24dvh,calc(16.9dvw - 3*var(--u)));margin-top:0;padding-top:0}
+ .homePlain .homeSub{font-size:min(calc(8.8*var(--u)),8.5dvh,calc(6.2dvw - 1.1*var(--u)));margin-top:calc(2*var(--u))}
  .homePlain .homeFoot{align-self:center}
  /* Paused home: title block left, scoreboard right, actions in
     one row underneath — the old stacked footer (two buttons
@@ -1255,7 +1266,7 @@ h1.round.champTitle{font-size:calc(12*var(--u))}
  .screen.homePaused .homeTitleBlock{align-self:stretch}
  .screen.homePaused .homeChars{padding-top:0}
  .screen.homePaused .homeChars img{height:min(calc(12.5*var(--u)),12.5dvh)}
- .screen.homePaused .homeTitle.compact{font-size:min(calc(14.5*var(--u)),14.5dvh);margin-top:0;padding-top:0}
+ .screen.homePaused .homeTitle.compact{font-size:min(calc(14.5*var(--u)),14.5dvh,calc(16.9dvw - 3*var(--u)));margin-top:0;padding-top:0}
  .screen.homePaused .homeSub.compact{font-size:calc(6*var(--u));margin-top:calc(1.5*var(--u))}
  .screen.homePaused .homeHint{margin-top:auto;padding-top:calc(3*var(--u))}
  .screen.homePaused .miniBoard{height:auto;align-self:center;gap:calc(1.6*var(--u));min-width:0}
@@ -1351,8 +1362,8 @@ h1.round.champTitle{font-size:calc(12*var(--u))}
  .screen.homePlain{row-gap:calc(2*var(--u))}
  .homePlain .homeChars img{height:calc(20*var(--u))}
  .homePlain .homeChars .pill{font-size:calc(3*var(--u));padding:calc(1.6*var(--u)) calc(1*var(--u))}
- .homePlain .homeTitle{font-size:calc(22*var(--u))}
- .homePlain .homeSub{font-size:calc(8*var(--u));margin-top:calc(1.5*var(--u))}
+ .homePlain .homeTitle{font-size:min(calc(22*var(--u)),calc(16.9dvw - 3*var(--u)))}
+ .homePlain .homeSub{font-size:min(calc(8*var(--u)),calc(6.2dvw - 1.1*var(--u)));margin-top:calc(1.5*var(--u))}
  .homePlain .homeFoot{gap:calc(2.2*var(--u))}
  .homePlain .homeFoot .btn{height:calc(11.5*var(--u));min-height:46px}
  .homePlain .audioBtn,.homePlain .homeInfoBtn{width:calc(10*var(--u));height:calc(10*var(--u))}

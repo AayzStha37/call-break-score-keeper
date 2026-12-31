@@ -19,6 +19,7 @@
 <meta name="twitter:description" content="Calculate and track Call Break bids, tricks and scores for 4 players, round by round. Free online score calculator, no sign-up.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Call Break Scorekeeper","url":"https://callbreak-scorekeeper.pages.dev/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Free Call Break scorekeeper and score calculator for 4 players. Track bids, tricks and scores round by round."}</script>
 <style>:root{color-scheme:only light}img{forced-color-adjust:none}
+
 /* Mind Boggle DEMO has no 4, 5 or 8 glyphs, so those digits fell back to a
    thin system font while 0-3, 6, 7, 9 stayed chunky. Cherry Bomb One (same
    cap height, same chunky rounded style) now supplies every digit plus the
@@ -37,7 +38,13 @@
    (tablet) --u follows a share of the height, so the whole screen
    fits the height while its rows and cards stretch across the width. */
 :root{--u:min(1dvw,1dvh,8.6px)}
-@media(min-width:600px) and (max-aspect-ratio:99/100){:root{--u:min(1dvw,0.7dvh,8.6px)}}
+/* Tablet portrait (iPad 768x1024, 820x1180): 0.7dvh made the screen
+   only ~143u tall while the tallest screens need ~155-190u, so rows
+   and cards ran under the sticky footer and overlapped it. 0.52dvh
+   gives ~192u of height (like a tall phone, still well above phone
+   type sizes) and more width in u, so headlines, characters and
+   footer buttons stop colliding sideways too. */
+@media(min-width:600px) and (max-aspect-ratio:99/100){:root{--u:min(1dvw,0.52dvh,8.6px)}}
 /* touch-action:manipulation on everything disables double-tap-to-zoom on
    every screen (scrolling and pinch still work). */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -388,6 +395,17 @@ button.box:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 4px rgba
 .editPair{display:grid;grid-template-columns:1fr 1fr;gap:calc(2*var(--u));align-items:start}
 .editPair .step{flex-direction:row;justify-content:center;margin-top:calc(1*var(--u))}
 .editPair .step button{width:calc(7.2*var(--u));height:calc(7.2*var(--u));min-width:32px;min-height:32px}
+.editLab{font-family:Inter,sans-serif;font-weight:700;font-size:calc(2.5*var(--u));color:#abaab2;letter-spacing:.06em;text-transform:uppercase;text-align:center;margin-bottom:calc(1*var(--u))}
+.editScreen .row{grid-template-columns:calc(15*var(--u)) minmax(0,1fr) calc(34*var(--u))}
+.editScreen .row>img{width:calc(15*var(--u));height:calc(17*var(--u))}
+.editFootBtns{display:grid;grid-template-columns:1fr 1.35fr;gap:calc(2.5*var(--u));width:100%}
+/* Confirm-before-saving an earlier round: old total -> new total
+   per player, changed totals in sage. */
+.editTotals{margin:calc(4.5*var(--u)) 0 0;display:flex;flex-direction:column;gap:calc(1.6*var(--u))}
+.editTotals .etRow{display:flex;align-items:center;justify-content:space-between;gap:calc(3*var(--u));background:#f7f7f9;border:1.5px solid #e9e9ee;border-radius:calc(3*var(--u));padding:calc(1.8*var(--u)) calc(3.5*var(--u))}
+.editTotals .etName{font-size:calc(4*var(--u));text-transform:uppercase;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editTotals .etVals{font-size:calc(4.4*var(--u));line-height:1;white-space:nowrap;color:#7d7c80}
+.editTotals .etVals b{font-weight:400;color:#5d7d4f}
 /* ---- toggle current/overall ---- */
 .toggle{display:grid;grid-template-columns:1fr 1fr;gap:calc(2*var(--u));margin-top:calc(4.5*var(--u));background:#ececf0;border:1.5px solid #e0e0e6;border-radius:calc(3.6*var(--u));padding:calc(1.4*var(--u));box-shadow:inset 0 2px 6px rgba(0,0,0,.09)}
 .toggle button{position:relative;overflow:hidden;font-size:calc(6.6*var(--u));line-height:.9;padding:calc(3*var(--u)) calc(2*var(--u)) calc(2.2*var(--u));border-radius:calc(2.6*var(--u));text-transform:uppercase;color:#7d7c80}
@@ -425,7 +443,8 @@ button.box:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 4px rgba
    bottom. It scrolls inside its card on long matches, with the player
    header and totals pinned. */
 .overallTools{display:flex;align-items:center;justify-content:space-between;gap:calc(3*var(--u));margin-top:calc(2.8*var(--u));flex:none}
-.overallTools .viewLabel{font-family:Inter,sans-serif;font-weight:700;font-size:calc(3*var(--u));color:#abaab2;text-transform:uppercase;letter-spacing:.07em}
+.overallTools .viewLabel{font-family:Inter,sans-serif;font-weight:700;font-size:calc(3*var(--u));color:#abaab2;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.overallBtns{display:flex;gap:calc(2*var(--u));align-items:center;flex:none}
 .flipBtn{position:relative;overflow:hidden;display:flex;align-items:center;gap:calc(2*var(--u));background:linear-gradient(180deg,#fff,#eff0f3);border:2px solid #dcdce2;border-radius:99px;padding:calc(.6*var(--u)) calc(4.5*var(--u)) 0 calc(3.8*var(--u));height:calc(10*var(--u));min-height:40px;font-size:calc(3.9*var(--u));text-transform:uppercase;letter-spacing:.02em;box-shadow:0 4px 10px rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.1),inset 0 1px 0 #fff}
 .flipBtn:active{transform:translateY(2px) scale(.95);box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 1px 0 #fff}
 .flipBtn svg{display:block;color:#6d8f5c}
@@ -470,6 +489,20 @@ table.sheet caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:
 .sheet tbody td{border-bottom:1.5px solid #e9e6d4}
 .sheet tbody td+td{border-left:1px solid #f0eddd}
 .sheet .roundLab{font-size:calc(4.1*var(--u));color:#7d7c80;line-height:1}
+/* Finished rounds are editable for mistakes: the whole row taps
+   through to the edit screen, and the round gutter carries a sage
+   pill (R1 + pencil) so the affordance is visible. The gutter is a
+   touch wider than before so R10 + pencil never clip. */
+.sheet col.roundCol{width:13%}
+.sheet col.playerCol{width:21.75%}
+.sheet th.roundCol,.sheet td.roundCol{padding-left:calc(.4*var(--u));padding-right:calc(.4*var(--u))}
+.sheet tr.editable{cursor:pointer}
+.sheet tr.editable:active td,.sheet tr.editable:active th{background:#f2f7ec}
+.editRoundBtn{position:relative;overflow:hidden;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(.6*var(--u));min-height:36px;max-width:100%;padding:calc(1*var(--u)) calc(1.2*var(--u)) calc(.7*var(--u));background:linear-gradient(180deg,#f3f9ec,#e3efd4);border:1.5px solid #a9c496;border-radius:calc(2.6*var(--u));color:#2f4423;font-size:calc(3.9*var(--u));line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.09),inset 0 1px 0 #fff}
+.editRoundBtn svg{display:block;width:calc(3*var(--u));height:calc(3*var(--u));min-width:11px;min-height:11px;color:#5d7d4f}
+.editRoundBtn:active{transform:translateY(1px) scale(.93)}
+.sheetWrap.rows10 .editRoundBtn{font-size:calc(3.1*var(--u));min-height:30px;padding:calc(.55*var(--u)) calc(.9*var(--u)) calc(.4*var(--u))}
+.sheetWrap.rows10 .editRoundBtn svg{width:calc(2.2*var(--u));height:calc(2.2*var(--u))}
 .sheet tr.live td{background:#f2f7ec}
 .sheet tr.future .roundLab{color:#cfcfd6}
 .sheet .blank{color:#ddd9c6;font-size:calc(4.4*var(--u));line-height:1}
@@ -484,7 +517,7 @@ table.sheet caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:
 /* 10-round sheet: a denser tier so all ten rows fit the card on a
    tall phone; on shorter screens it still scrolls inside with the
    header and totals pinned. */
-.sheetWrap.rows10 .sheet th,.sheetWrap.rows10 .sheet td{padding:calc(.9*var(--u)) calc(1*var(--u))}
+.sheetWrap.rows10 .sheet th,.sheetWrap.rows10 .sheet td{padding:calc(.7*var(--u)) calc(1*var(--u))}
 .sheetWrap.rows10 .sheet thead th{padding-top:calc(1.6*var(--u));padding-bottom:calc(1.4*var(--u))}
 .sheetWrap.rows10 .sheet thead img{width:calc(6.6*var(--u));height:calc(7.2*var(--u));margin-bottom:calc(.7*var(--u))}
 .sheetWrap.rows10 .sheet thead .pill{font-size:calc(2*var(--u));padding:calc(1*var(--u)) calc(1.4*var(--u))}
@@ -997,13 +1030,20 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .homePlain .homeTitle{font-size:min(calc(29.5*var(--u)),28.5dvw)}
  .homePlain .homeSub{font-size:calc(10.8*var(--u))}
  .homePlain .homeFoot .btn{height:calc(14.5*var(--u));font-size:calc(5.2*var(--u))}
- .screen.homePaused .homeChars img{height:calc(22*var(--u))}
- .screen.homePaused .homeTitle.compact{font-size:calc(20*var(--u))}
- .screen.homePaused .homeSub.compact{font-size:calc(7.6*var(--u))}
- .screen.homePaused .miniRow{grid-template-columns:calc(15*var(--u)) minmax(0,1fr) calc(20*var(--u))}
- .screen.homePaused .miniRow img{width:calc(14*var(--u));max-height:calc(15*var(--u))}
- .screen.homePaused .miniScore{font-size:calc(7.6*var(--u))}
- .screen.homePaused .homeFoot .btn,.screen.homePaused .homeFoot .btn2{height:calc(14.5*var(--u))}
+ /* Paused home: keep the fixed pieces modest so the flexible mini
+    scoreboard gets real height — at the old tablet sizes its rows
+    were squeezed below their content and overlapped each other. */
+ .screen.homePaused .homeChars{padding-top:calc(2*var(--u))}
+ .screen.homePaused .homeChars img{height:calc(17*var(--u))}
+ .screen.homePaused .homeTitle.compact{font-size:calc(16.5*var(--u));margin-top:calc(2*var(--u))}
+ .screen.homePaused .homeSub.compact{font-size:calc(6.6*var(--u))}
+ .screen.homePaused .miniBoard{margin-top:calc(3*var(--u))}
+ .screen.homePaused .miniRow{grid-template-columns:calc(13*var(--u)) minmax(0,1fr) calc(18*var(--u))}
+ .screen.homePaused .miniRow img{width:calc(12*var(--u));max-height:calc(12*var(--u))}
+ .screen.homePaused .miniRow .pill{font-size:calc(2.9*var(--u));padding:calc(1.6*var(--u)) calc(2.4*var(--u))}
+ .screen.homePaused .miniTrack{height:calc(2.3*var(--u));margin-top:calc(1.2*var(--u))}
+ .screen.homePaused .miniScore{font-size:calc(6.8*var(--u))}
+ .screen.homePaused .homeFoot .btn,.screen.homePaused .homeFoot .btn2{height:calc(12.5*var(--u))}
  h1.round{font-size:calc(12.5*var(--u))}
  .sub{font-size:calc(6.4*var(--u))}
  .row{background:rgba(255,255,255,.55);border:1.5px solid #e7e7ee;grid-template-columns:calc(18*var(--u)) minmax(0,1fr) calc(19*var(--u)) calc(8.4*var(--u));padding:calc(1.4*var(--u)) calc(4.5*var(--u)) calc(1.4*var(--u)) calc(2.2*var(--u))}
@@ -1011,9 +1051,9 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .row>img{width:calc(18*var(--u));height:calc(20*var(--u))}
  .bidsScreen .row{grid-template-columns:calc(18*var(--u)) minmax(0,1fr) calc(19*var(--u)) calc(7.8*var(--u))}
  .bidsScreen .step button{width:calc(7.8*var(--u));height:calc(7.8*var(--u))}
- .currentScreen .row{grid-template-columns:calc(20*var(--u)) minmax(0,1fr) calc(20*var(--u))}
- .currentScreen .row>img{width:calc(20*var(--u));height:calc(22.5*var(--u))}
- .previewScreen .row{grid-template-columns:calc(19*var(--u)) minmax(0,1fr) calc(20*var(--u))}
+ .currentScreen .row{grid-template-columns:calc(18*var(--u)) minmax(0,1fr) calc(20*var(--u))}
+ .currentScreen .row>img{width:calc(18*var(--u));height:calc(20*var(--u))}
+ .previewScreen .row{grid-template-columns:calc(18*var(--u)) minmax(0,1fr) calc(20*var(--u))}
  .box{height:calc(12.5*var(--u));font-size:calc(7.8*var(--u))}
  .total{font-size:calc(6.8*var(--u))}
  .pill{font-size:calc(3.4*var(--u));padding:calc(2.1*var(--u)) calc(3*var(--u))}
@@ -1033,7 +1073,19 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .sheet thead img{width:calc(9.5*var(--u));height:calc(10.5*var(--u))}
  .sheet thead .pill{font-size:calc(2.8*var(--u))}
  .cellScore{font-size:calc(5.6*var(--u))}
+ .cellSub{font-size:calc(2.4*var(--u))}
  .cellTotal{font-size:calc(6.2*var(--u))}
+ /* 10-round sheet on tablet: denser still, so all ten rounds and
+    the totals fit the card whole instead of scrolling inside it. */
+ .sheetWrap.rows10 .sheet th,.sheetWrap.rows10 .sheet td{padding:calc(.55*var(--u)) calc(1*var(--u))}
+ .sheetWrap.rows10 .sheet thead th{padding-top:calc(1.1*var(--u));padding-bottom:calc(.9*var(--u))}
+ .sheetWrap.rows10 .sheet thead img{width:calc(5.2*var(--u));height:calc(5.7*var(--u))}
+ .sheetWrap.rows10 .cellScore{font-size:calc(4*var(--u))}
+ .sheetWrap.rows10 .cellSub{font-size:calc(1.8*var(--u))}
+ .sheetWrap.rows10 .editRoundBtn{font-size:calc(3*var(--u));padding:calc(.5*var(--u)) calc(.9*var(--u)) calc(.4*var(--u))}
+ .sheetWrap.rows10 .editRoundBtn svg{width:calc(2.1*var(--u));height:calc(2.1*var(--u))}
+ .sheetWrap.rows10 .sheet tfoot td{padding-top:calc(1*var(--u));padding-bottom:calc(1.1*var(--u))}
+ .sheetWrap.rows10 .cellTotal{font-size:calc(4.6*var(--u))}
  .setupStage{height:calc(92*var(--u))}
  .setupHead h1.big{font-size:calc(15*var(--u))}
  .setupChar{width:calc(54*var(--u));height:calc(68*var(--u))}
@@ -1041,10 +1093,10 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .nameInput{height:calc(18*var(--u));font-size:calc(8*var(--u))}
  .setupScreen .foot .btn{max-width:calc(64*var(--u));height:calc(14*var(--u))}
  .optionsTitle{font-size:calc(12.5*var(--u))}
- .optBlock{gap:calc(3.5*var(--u))}
- .optCard{padding:calc(4*var(--u)) calc(4.5*var(--u))}
+ .optBlock{gap:calc(3*var(--u))}
+ .optCard{padding:calc(3.2*var(--u)) calc(4.5*var(--u))}
  .optLabel{font-size:calc(6.2*var(--u))}
- .dealerChips img{width:calc(13*var(--u));height:calc(14.5*var(--u))}
+ .dealerChips img{width:calc(11.5*var(--u));height:calc(12.5*var(--u))}
  .dealerChips .pill{font-size:calc(2.8*var(--u))}
  .roundChips .num{font-size:calc(9.5*var(--u))}
  .eightToggle button{font-size:calc(6.4*var(--u));padding:calc(3.4*var(--u)) calc(2*var(--u)) calc(2.6*var(--u))}
@@ -1053,15 +1105,16 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .champCard{width:min(calc(92*var(--u)),100%);padding:calc(11*var(--u)) calc(5*var(--u)) calc(6*var(--u))}
  .champCard .title{font-size:calc(8.6*var(--u))}
  .champFoot{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:center;gap:calc(3*var(--u));width:100%;padding-top:calc(2.5*var(--u))}
+ .champFoot>*{min-width:0}
  .champFoot .btn{max-width:none;height:calc(12*var(--u))}
- .champFoot .linkRow{width:100%}
- .historyBtn{height:calc(12*var(--u))}
+ .champFoot .linkRow{width:100%;min-width:0}
+ .historyBtn{height:calc(12*var(--u));font-size:calc(4.6*var(--u));max-width:100%}
  .champFoot .toast{flex-basis:100%}
  .modalCard{max-width:calc(94*var(--u))}
  .infoWrap,.tieWrap{max-width:calc(94*var(--u));margin-inline:auto}
  .infoCard,.tieCard{max-width:none}
- .modalCard p{font-size:max(14px,calc(2*var(--u)))}
- .ruleList li{font-size:max(13.5px,calc(1.9*var(--u)))}
+ .modalCard p{font-size:max(15px,calc(2.6*var(--u)))}
+ .ruleList li{font-size:max(14.5px,calc(2.5*var(--u)))}
 }
 
 /* ---- Wide screens (landscape tablet, desktop, landscape phone) ----
@@ -1151,6 +1204,20 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .previewScreen .row>img{width:calc(16.5*var(--u));height:calc(18.5*var(--u))}
  .currentScreen .pill{font-size:calc(3.4*var(--u));padding:calc(2.2*var(--u)) calc(2.8*var(--u))}
  .previewScreen .pill{font-size:calc(3.3*var(--u));padding:calc(2.1*var(--u)) calc(2.8*var(--u))}
+ /* Edit round, wide: the 2x2 cards carry two number boxes each, so
+    trim title, boxes and steppers until both rows plus the
+    Cancel/Save footer fit the height with nothing under it, and
+    narrow the fixed columns so the name pill is never squeezed. */
+ .editScreen h1.round{font-size:calc(8.5*var(--u));margin-top:calc(.8*var(--u))}
+ .editScreen .sub{font-size:calc(4.6*var(--u));margin-top:calc(1.2*var(--u))}
+ .editScreen .rows{gap:calc(2*var(--u))}
+ .editScreen .row{grid-template-columns:calc(11*var(--u)) minmax(0,1fr) calc(29*var(--u));padding:calc(1.2*var(--u)) calc(3*var(--u)) calc(1.2*var(--u)) calc(2*var(--u))}
+ .editScreen .row>img{width:calc(11*var(--u));height:calc(12.5*var(--u))}
+ .editScreen .editLab{font-size:calc(2.2*var(--u));margin-bottom:calc(.6*var(--u))}
+ .editScreen .editPair .box{height:calc(9*var(--u));min-height:38px}
+ .editScreen .editPair .step{margin-top:calc(.8*var(--u))}
+ .editScreen .editPair .step button{width:calc(6.2*var(--u));height:calc(6.2*var(--u));min-width:26px;min-height:26px}
+ .editScreen .foot .btn,.editScreen .foot .btn2{height:calc(10*var(--u));min-height:44px}
  .box{height:calc(11.5*var(--u));font-size:calc(7.4*var(--u))}
  .total{font-size:calc(6.4*var(--u))}
  .pill{font-size:calc(3.2*var(--u));padding:calc(1.9*var(--u)) calc(2.6*var(--u))}
@@ -1172,9 +1239,9 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .toggle{grid-area:toggle;align-self:center;width:100%;max-width:calc(88*var(--u));margin:0 auto}
  .toggle button{font-size:calc(5.2*var(--u));padding:calc(1.8*var(--u)) calc(2*var(--u)) calc(1.3*var(--u))}
  .rule{grid-area:rule;align-self:center;margin:0}
- .overallTools{grid-area:tools;margin-top:calc(1.6*var(--u))}
+ .overallTools{grid-area:tools;margin-top:calc(1*var(--u))}
  .overallTools .viewLabel{font-size:calc(3.2*var(--u))}
- .flipBtn{height:calc(9*var(--u));font-size:calc(3.7*var(--u))}
+ .flipBtn{height:calc(8.4*var(--u));font-size:calc(3.7*var(--u))}
  .currentScreen .rows,.overallScreen .chart,.overallScreen .sheetWrap{grid-area:main;min-height:0}
  .currentScreen .foot,.overallScreen .foot{grid-area:foot}
  .chart{padding:calc(1.6*var(--u)) calc(6*var(--u)) 0}
@@ -1182,18 +1249,23 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .col .pill{font-size:calc(2.9*var(--u));padding:calc(1.7*var(--u)) calc(2.2*var(--u));margin-top:calc(1.2*var(--u))}
  .chart .bar{width:min(52%,calc(20*var(--u)));margin-top:calc(1.6*var(--u));height:max(calc(2.5*var(--u)),calc(var(--p,0)*(100% - calc(40*var(--u)))))}
  .col .score{font-size:calc(5.8*var(--u));margin-top:calc(1.4*var(--u));padding:calc(1.4*var(--u)) 0 calc(.6*var(--u))}
- .sheetWrap{margin-top:calc(1.6*var(--u))}
+ .sheetWrap{margin-top:calc(1*var(--u))}
+ .overallScreen .foot .btn{height:calc(10*var(--u))}
  .sheet th,.sheet td{padding:calc(.6*var(--u)) calc(1*var(--u))}
- .sheet thead th{padding-top:calc(1.2*var(--u));padding-bottom:calc(1.1*var(--u))}
- .sheet thead img{width:calc(6.5*var(--u));height:calc(7*var(--u))}
- .sheet thead .pill{font-size:calc(2.2*var(--u));padding:calc(.9*var(--u)) calc(1.3*var(--u))}
+ .sheet thead th{padding-top:calc(1*var(--u));padding-bottom:calc(.9*var(--u))}
+ .sheet thead img{width:calc(5.8*var(--u));height:calc(6.3*var(--u))}
+ .sheet thead .pill{font-size:calc(2.1*var(--u));padding:calc(.8*var(--u)) calc(1.2*var(--u))}
  .sheet .roundLab{font-size:calc(3.6*var(--u))}
  .sheet .blank{font-size:calc(3.6*var(--u))}
- .cellScore{font-size:calc(4.4*var(--u))}
- .cellSub{font-size:calc(2*var(--u))}
- .sheet tfoot td{padding-top:calc(1.2*var(--u));padding-bottom:calc(1.4*var(--u))}
+ /* Wide gutter is roomy: R# and pencil sit side by side, so the
+    edit pill never drives the row height. */
+ .editRoundBtn{flex-direction:row;gap:calc(.9*var(--u));min-height:34px;font-size:calc(3.4*var(--u));padding:calc(.7*var(--u)) calc(1.8*var(--u)) calc(.45*var(--u))}
+ .editRoundBtn svg{width:calc(2.4*var(--u));height:calc(2.4*var(--u))}
+ .cellScore{font-size:calc(4.2*var(--u))}
+ .cellSub{font-size:calc(1.9*var(--u))}
+ .sheet tfoot td{padding-top:calc(1*var(--u));padding-bottom:calc(1.1*var(--u))}
  .sheet .totLab{font-size:calc(3.2*var(--u))}
- .cellTotal{font-size:calc(5*var(--u))}
+ .cellTotal{font-size:calc(4.7*var(--u))}
  /* Champions: centred card, actions in one row. */
  .tieStrips{width:100%;max-width:calc(110*var(--u));margin:calc(2*var(--u)) auto 0}
  .tieBanner{padding:calc(1.8*var(--u)) calc(3.4*var(--u)) calc(1.4*var(--u));font-size:calc(3.9*var(--u))}
@@ -1211,15 +1283,23 @@ body.kbOpen .setupScreen .foot{padding-top:calc(2.5*var(--u));background:linear-
  .historyBtn{height:calc(10.5*var(--u))}
  .champFoot .toast{flex-basis:100%}
  /* Popups cap at a readable width; choice cards grow taller. */
- .modalCard{max-width:calc(88*var(--u))}
+ .modal{padding:calc(3.5*var(--u)) calc(6*var(--u))}
+ .modalCard{max-width:calc(88*var(--u));padding:calc(5*var(--u)) calc(6*var(--u))}
+ .modalCard h2{font-size:calc(8.2*var(--u));margin-bottom:calc(2.4*var(--u))}
+ .modalCard .btn{margin-top:calc(4*var(--u))}
+ .modalCard .backBtn{margin-top:calc(2.8*var(--u))}
  .infoWrap,.tieWrap{max-width:calc(88*var(--u));margin-inline:auto}
  .infoCard,.tieCard{max-width:none}
- .bidChoice{min-height:calc(16*var(--u));padding:calc(4*var(--u)) calc(5*var(--u))}
- .bidChoiceLabel{font-size:calc(5.4*var(--u))}
+ .bidChoices{gap:calc(2*var(--u));margin-top:calc(4*var(--u))}
+ .bidChoice{min-height:calc(13.5*var(--u));padding:calc(2.6*var(--u)) calc(4.5*var(--u))}
+ .bidChoiceLabel{font-size:calc(5*var(--u))}
  .bidChoiceSub{font-size:max(12.5px,calc(1.8*var(--u)))}
  .modalCard p{font-size:max(14px,calc(2*var(--u)))}
  .ruleList li{font-size:max(13.5px,calc(1.9*var(--u)))}
- .underScore img{width:calc(12*var(--u));height:calc(13*var(--u))}
+ .underScores{margin-top:calc(3.5*var(--u))}
+ .underScore img{width:calc(9.5*var(--u));height:calc(10.5*var(--u))}
+ .editTotals{margin-top:calc(3.5*var(--u));gap:calc(1.2*var(--u))}
+ .editTotals .etRow{padding:calc(1.3*var(--u)) calc(3.5*var(--u))}
 }
 
 /* ============================================================
@@ -1619,6 +1699,11 @@ function inProgress(){return !!S.cur||S.rounds.length>0}
    Overall screen (and Game history from Champions) knows its primary
    button leads to the champions instead of another round. */
 function matchDone(){return !S.cur&&S.rounds.length>0&&(S.finished||S.rounds.length>=S.roundsTotal)}
+/* Made-8 instant win, across every completed round — an edit can
+   create or remove it in an earlier round, so finishing a later
+   round re-checks the whole sheet, not just that round. */
+function made8Win(){return S.eightWins&&S.rounds.some(function(r){return r.calls.some(function(c,j){return c===8&&r.won[j]>=8})})}
+function pencilIcon(size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16 4 20z"/></svg>'}
 /* Where home's Continue lands: exactly where the match was left —
    including the final Overall / Game history — falling back to the
    champions for a finished match with no saved place. */
@@ -1632,8 +1717,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function dots(n,on,act){var h='<div class="dots">';for(var i=0;i<n;i++){h+=act?'<button data-act="'+act+'" data-i="'+i+'" aria-label="go '+(i+1)+'"'+(i===on?' aria-current="true"':'')+'><i class="'+(i===on?'on':'')+'"></i></button>':'<i class="'+(i===on?'on':'')+'"></i>'}return h+'</div>'}
 var popKey='';var stepKey='';var capPlayer=0;
 function rowHTML(i,midHTML,boxHTML,stepHTML,active){
- return '<div class="row'+(active?' active':'')+'"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt="'+CHARS[i]+' character"><div class="mid">'+midHTML+'</div>'+boxHTML+'<div>'+(stepHTML||'')+'</div></div>'}
-function stepHTML(kind,i){return '<div class="step"><button class="stepUp'+(stepKey==='inc'+kind+i?' stepped':'')+'" data-act="inc" data-kind="'+kind+'" data-i="'+i+'" aria-label="increase"><span class="tri up"></span></button><button class="stepDown'+(stepKey==='dec'+kind+i?' stepped':'')+'" data-act="dec" data-kind="'+kind+'" data-i="'+i+'" aria-label="decrease"><span class="tri down"></span></button></div>'}
+ return '<div class="row'+(active?' active':'')+'"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt="'+CHARS[i]+' character"><div class="mid">'+midHTML+'</div>'+boxHTML+'<div>'+(stepHTML||'')+'</div></div>'}
+function stepHTML(kind,i){var what=(kind==='calls'||kind==='ecalls')?'call':'tricks won';
+ return '<div class="step"><button class="stepUp'+(stepKey==='inc'+kind+i?' stepped':'')+'" data-act="inc" data-kind="'+kind+'" data-i="'+i+'" aria-label="Increase '+esc(displayName(i))+' '+what+'"><span class="tri up"></span></button><button class="stepDown'+(stepKey==='dec'+kind+i?' stepped':'')+'" data-act="dec" data-kind="'+kind+'" data-i="'+i+'" aria-label="Decrease '+esc(displayName(i))+' '+what+'"><span class="tri down"></span></button></div>'}
 function displayName(i){var n=(S.names[i]||'').trim();return n?n.toUpperCase():CHARNAMES[i]}
 function pill(i){return '<span class="pill">'+esc(displayName(i))+'</span>'}
 /* Pen-and-paper score sheet for the Overall flip: pre-ruled for every
@@ -1641,14 +1727,18 @@ function pill(i){return '<span class="pill">'+esc(displayName(i))+'</span>'}
    cell shows the score big with call · tricks won beneath (a
    distributed round reads "dist" — no tricks were played); the round
    in progress shows its calls; rounds still to come stay blank.
-   Totals are ruled off in the footer. */
+   Totals are ruled off in the footer. Finished rounds are editable
+   for mistakes: tapping the row (or its R# pencil pill) opens the
+   edit screen for that round. */
 function sheetHTML(t){
- var rows=Math.max(S.roundsTotal,S.rounds.length),h='<div class="sheetWrap rows'+rows+(flipAnim?' flipIn':'')+'"><table class="sheet"><caption>Scores by round</caption><colgroup><col class="roundCol"><col class="playerCol"><col class="playerCol"><col class="playerCol"><col class="playerCol"></colgroup><thead><tr><th class="roundCol" aria-label="Round"></th>';
- for(var i=0;i<4;i++)h+='<th scope="col"><img src="'+ASSETS[CHARS[i]]+'" alt="">'+pill(i)+'</th>';
+ var rows=Math.max(S.roundsTotal,S.rounds.length),h='<div class="sheetWrap rows'+rows+(flipAnim?' flipIn':'')+'"><table class="sheet"><caption>Scores by round — tap a finished round to edit it</caption><colgroup><col class="roundCol"><col class="playerCol"><col class="playerCol"><col class="playerCol"><col class="playerCol"></colgroup><thead><tr><th class="roundCol" aria-label="Round"></th>';
+ for(var i=0;i<4;i++)h+='<th scope="col"><img src="'+ASSETS[CHARS[i]]+'\" alt="">'+pill(i)+'</th>';
  h+='</tr></thead><tbody>';
  for(var r=0;r<rows;r++){
   var rd=S.rounds[r],live=!rd&&S.cur&&S.cur.round===r;
-  h+='<tr class="'+(live?'live':rd?'':'future')+'"><th scope="row" class="roundCol roundLab">R'+(r+1)+'</th>';
+  h+='<tr class="'+(live?'live':rd?'editable':'future')+'"'+(rd?' data-act="editRound" data-i="'+r+'" title="Edit round '+(r+1)+' scores"':'')+'><th scope="row" class="roundCol roundLab">'
+   +(rd?'<button class="editRoundBtn" data-act="editRound" data-i="'+r+'" aria-label="Edit round '+(r+1)+' scores"><span>R'+(r+1)+'</span>'+pencilIcon(13)+'</button>':'R'+(r+1))
+   +'</th>';
   for(var j=0;j<4;j++){
    if(rd){var sc=roundScore(rd,j);
     h+='<td><div class="cellScore'+(sc<0?' neg':rd.distributed?' dist':'')+'">'+fmt(sc)+'</div><div class="cellSub">'+(rd.distributed?'Call '+rd.calls[j]+' · dist':'Call '+rd.calls[j]+' · won '+rd.won[j])+'</div></td>'}
@@ -1721,6 +1811,7 @@ function gameInfoHTML(){
  +'<div class="ruleSec"><h3><span class="secSuit" style="color:#dfa90a">♦</span>Good to know</h3><ul class="ruleList">'
  +'<li><span class="rChip" aria-hidden="true">J-A</span><span><strong>Redeal</strong> if any player has <strong>no spade</strong>, or <strong>no J, Q, K or A</strong>.</span></li>'
  +'<li><span class="rChip gold" aria-hidden="true">★</span><span>Highest total after the final round wins.</span></li>'
+ +'<li><span class="rChip" aria-hidden="true">✎</span><span><strong>Scoring mistake?</strong> Tap <strong>Edit</strong> on Overall, or tap any finished round in the score table, to fix its calls and tricks won — totals, standings and tiebreakers recalculate.</span></li>'
  +'<li><span class="rChip gold" aria-hidden="true">TIE</span><span><strong>Tied at any position?</strong> Every tied rank gets a tiebreaker — <strong>2 players:</strong> coin flip or draw a card; <strong>3 or more:</strong> draw a card, <strong>highest card wins</strong>, then the rest break their tie for the next rank. Or draw from a real deck and mark the winner, or <strong>share the rank</strong>.</span></li>'
  +'</ul></div>'
  +'</div>'
@@ -1916,7 +2007,7 @@ function playCardHTML(card,state,i){
 }
 function tieSlotHTML(p,inner,cls,tag){
  return '<div class="tieSlot'+(cls?' '+cls:'')+'" style="--d:'+(p*0.35)+'s">'
-  +'<img src="'+ASSETS[CHARS[p]]+'" alt="'+CHARS[p]+' character">'+pill(p)
+  +'<img src="'+ASSETS[CHARS[p]]+'\" alt="'+CHARS[p]+' character">'+pill(p)
   +(inner||'')+(tag?'<span class="tieTag">'+tag+'</span>':'')+'</div>';
 }
 function coinHTML(face,landed){
@@ -2009,16 +2100,16 @@ function tiebreakHTML(){
   if(tb2&&tb2.method==='shared'){
    head='<h2 id="tieTitle">Joint '+(rank===0?'champions':place)+'!</h2><p>'+esc(tieNames(leaders))+' share '+(rank===0?'the title':place)+' at '+fmt(t[leaders[0]])+'.</p>';
    body='<div class="tieSharedChars">'+leaders.map(function(p){
-     return '<img style="--d:'+(p*0.35)+'s" src="'+ASSETS[CHARS[p]]+'" alt="'+CHARS[p]+' character">';
+     return '<img style="--d:'+(p*0.35)+'s" src="'+ASSETS[CHARS[p]]+'\" alt="'+CHARS[p]+' character">';
     }).join('')+'</div><div class="tieWinName">★ '+esc(tieNames(leaders))+' ★</div>';
   }else if(tb2&&tb2.method==='coin'){
    head='<h2 id="tieTitle">'+esc(displayName(tb2.winner))+(rank===0?' wins!':' takes '+place+'!')+'</h2><p>It landed <strong>'+(tb2.detail.face==='tails'?'tails':'heads')+'</strong>.</p>';
    body=coinHTML(tb2.detail.face,true)
-    +'<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'" alt="'+CHARS[tb2.winner]+' character">'
+    +'<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'\" alt="'+CHARS[tb2.winner]+' character">'
     +'<div class="tieWinName">★ '+esc(displayName(tb2.winner))+' ★</div>';
   }else if(tb2){
    head='<h2 id="tieTitle">'+esc(displayName(tb2.winner))+(rank===0?' wins!':' takes '+place+'!')+'</h2><p>'+esc(tiebreakSummary(tb2,rank))+'.</p>';
-   body='<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'" alt="'+CHARS[tb2.winner]+' character">'
+   body='<img class="tieResultChar" src="'+ASSETS[CHARS[tb2.winner]]+'\" alt="'+CHARS[tb2.winner]+' character">'
     +'<div class="tieWinName">★ '+esc(displayName(tb2.winner))+' ★</div>';
   }else{head='<h2 id="tieTitle">Tied for '+place+'!</h2><p>Pick how to break it.</p>';body='';}
   body+=tieResultActionsHTML();
@@ -2137,16 +2228,16 @@ function showStageTrans(lines,sub,size){
 var prevKey='';
 function render(){
  /* Entry screens get the calmest backdrop: cards fade + pause. */
- document.body.classList.toggle('calmBg',['setup','options','bids','tricks','preview'].indexOf(S.screen)>=0);
+ document.body.classList.toggle('calmBg',['setup','options','bids','tricks','preview','edit'].indexOf(S.screen)>=0);
  if(['bids','current','overall','tricks','preview','champions'].indexOf(S.screen)>=0)S.resume=S.screen;
  save();var h='';
  var key=S.screen;
  var entered=key!==prevKey;prevKey=key;
- var scr='<div class="screen'+(entered?' enter':'')+(S.screen==='home'?' homeScreen'+(inProgress()?' homePaused':' homePlain'):S.screen==='setup'?' setupScreen':S.screen==='options'?' optionsScreen':S.screen==='current'?' currentScreen':S.screen==='overall'?' overallScreen':S.screen==='preview'?' previewScreen':S.screen==='bids'?' bidsScreen':'')+'">';
+ var scr='<div class="screen'+(entered?' enter':'')+(S.screen==='home'?' homeScreen'+(inProgress()?' homePaused':' homePlain'):S.screen==='setup'?' setupScreen':S.screen==='options'?' optionsScreen':S.screen==='current'?' currentScreen':S.screen==='overall'?' overallScreen':S.screen==='preview'?' previewScreen':S.screen==='bids'?' bidsScreen':S.screen==='edit'?' editScreen':'')+'">';
  if(S.screen==='home'){
   var t=totals(),prog=inProgress(),mx=Math.max.apply(null,t.concat([10]));
   var roundNo=S.cur?S.cur.round+1:Math.min(S.rounds.length+1,S.roundsTotal);
-  h=scr+'<div class="homeChars">'+CHARS.map(function(c,i){return '<button type="button" class="homeChar" data-act="charPop" data-i="'+i+'" style="--i:'+i+';--d:'+(i*0.3)+'s;--r:'+[-7,6,-5,7][i]+'deg" aria-label="Make '+CHARNAMES[i]+' jump"><img src="'+ASSETS[c]+'" alt="'+c+' character"><span class="charName"><span class="pill">'+CHARNAMES[i]+'</span></span></button>'}).join('')+'</div>'
+  h=scr+'<div class="homeChars">'+CHARS.map(function(c,i){return '<button type="button" class="homeChar" data-act="charPop" data-i="'+i+'" style="--i:'+i+';--d:'+(i*0.3)+'s;--r:'+[-7,6,-5,7][i]+'deg" aria-label="Make '+CHARNAMES[i]+' jump"><img src="'+ASSETS[c]+'\" alt="'+c+' character"><span class="charName"><span class="pill">'+CHARNAMES[i]+'</span></span></button>'}).join('')+'</div>'
   /* Title, subtitle and (when paused) the progress hint travel as one
      block: display:contents in portrait, where flex order below keeps
      the hint under the board exactly as before, and a real flex column
@@ -2156,7 +2247,7 @@ function render(){
   +'</div>';
   if(prog){
    h+='<div class="miniBoard">'+t.map(function(v,i){var w=v>0?Math.max(6,v/mx*100):0;
-    return '<div class="miniRow" style="--i:'+i+';--r:'+[-4,3,-3,4][i]+'deg"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt=""><div class="miniMid">'+pill(i)+'<div class="miniTrack"><div class="miniFill" style="width:'+w+'%;background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div></div></div><div class="miniScore" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>';
+    return '<div class="miniRow" style="--i:'+i+';--r:'+[-4,3,-3,4][i]+'deg"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt=""><div class="miniMid">'+pill(i)+'<div class="miniTrack"><div class="miniFill" style="width:'+w+'%;background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div></div></div><div class="miniScore" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>';
   }
   h+=foot(
     (prog?'<button class="btn" data-act="continueGame">'+(matchDone()?(continueTarget()==='champions'?'See champions':'Continue · Final scores'):'Continue · Round '+roundNo)+'</button><button class="btn2" data-act="newGameAsk">New game</button>'
@@ -2170,7 +2261,7 @@ function render(){
   +'<div class="setupWrap"><div class="setupStage">'
   +'<div class="setupHead"><h1 class="big">PLEASE<br>CHOOSE<br>PLAYER<br><span class="nameLine">NAME<span class="badge" id="setupBadge" style="background:'+BADGE_STYLE[S.setupStep][0]+';color:'+BADGE_STYLE[S.setupStep][1]+'">'+st.badge+'</span></span></h1></div>'
   +'<div class="setupTrack" id="setupTrack" role="region" aria-label="Players — swipe to choose">'
-  +SETUP.map(function(su,i){return '<div class="setupSlide" aria-label="Player '+(i+1)+' of 4, '+su.badge+'"><img class="setupChar" draggable="false" src="'+ASSETS[su.char]+'" alt="'+su.char+' character"><div class="nameField"><input class="nameInput" data-player="'+i+'" value="'+esc(S.names[su.p]||'')+'" maxlength="12" placeholder="NAME" autocomplete="off" autocapitalize="characters" enterkeyhint="next" aria-label="player '+(i+1)+' name"></div></div>'}).join('')
+  +SETUP.map(function(su,i){return '<div class="setupSlide" aria-label="Player '+(i+1)+' of 4, '+su.badge+'"><img class="setupChar" draggable="false" src="'+ASSETS[su.char]+'\" alt="'+su.char+' character"><div class="nameField"><input class="nameInput" data-player="'+i+'" value="'+esc(S.names[su.p]||'')+'" maxlength="12" placeholder="NAME" autocomplete="off" autocapitalize="characters" enterkeyhint="next" aria-label="player '+(i+1)+' name"></div></div>'}).join('')
   +'</div></div>'
   +dots(4,S.setupStep,'setupDot')+'</div>'
   +foot('<button class="btn" data-act="setupNext">NEXT</button>')+'</div>';
@@ -2183,7 +2274,7 @@ function render(){
   +'<div class="optCard" style="--i:0"><div class="optHead"><span class="optIcon">↻</span><div><div class="optLabel">Rounds</div><div class="optSub">Match length</div></div></div>'
   +'<div class="roundChips">'+[3,5,10].map(function(n,k){return '<button class="chipBtn'+(S.roundsTotal===n?' on':'')+'" data-act="rounds" data-i="'+n+'" aria-pressed="'+(S.roundsTotal===n)+'"><span class="suit">'+['♠','♥','♦'][k]+'</span><span class="num">'+n+'</span><small>Rounds</small></button>'}).join('')+'</div></div>'
   +'<div class="optCard" style="--i:1"><div class="optHead"><span class="optIcon">♛</span><div><div class="optLabel">First dealer</div><div class="optSub">Deals round one · calls last</div></div></div>'
-  +'<div class="dealerChips">'+[0,1,2,3].map(function(i){return '<button class="chipBtn'+(S.dealer===i?' on':'')+'" data-act="dealer" data-i="'+i+'" aria-pressed="'+(S.dealer===i)+'" aria-label="'+esc(displayName(i))+' deals first"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt="">'+pill(i)+'<span class="dealerTag">♛ Dealer</span></button>'}).join('')+'</div></div>'
+  +'<div class="dealerChips">'+[0,1,2,3].map(function(i){return '<button class="chipBtn'+(S.dealer===i?' on':'')+'" data-act="dealer" data-i="'+i+'" aria-pressed="'+(S.dealer===i)+'" aria-label="'+esc(displayName(i))+' deals first"><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt="">'+pill(i)+'<span class="dealerTag">♛ Dealer</span></button>'}).join('')+'</div></div>'
   +'<div class="optCard" style="--i:2"><div class="optHead"><span class="optIcon">8</span><div><div class="optLabel">Made 8 wins match</div><div class="optSub">Make an 8 call, win instantly</div></div></div>'
   +'<div class="eightToggle"><button class="'+(!S.eightWins?'on':'')+'" data-act="eight" data-i="0" aria-pressed="'+(!S.eightWins)+'">OFF</button><button class="eightOn'+(S.eightWins?' on':'')+'" data-act="eight" data-i="1" aria-pressed="'+S.eightWins+'">ON</button></div></div>'
   +'</div>'
@@ -2233,13 +2324,16 @@ function render(){
   }else{
    var mx2=Math.max.apply(null,t3.concat([10]));
    var toTable=overallView!=='table';
-   h+='<div class="overallTools"><span class="viewLabel">'+(toTable?'Standings':'Score sheet')+'</span>'
+   h+='<div class="overallTools"><span class="viewLabel">'+(toTable?'Standings':'Score sheet')+'</span><span class="overallBtns">'
+    /* Edit fixes the latest finished round; any earlier round opens
+       from its row in the score table. */
+    +(S.rounds.length?'<button class="flipBtn" data-act="editRound" data-i="'+(S.rounds.length-1)+'" aria-label="Edit round '+S.rounds.length+' scores">'+pencilIcon(17)+'Edit</button>':'')
     +'<button class="flipBtn" data-act="flipOverall" aria-pressed="'+(!toTable)+'" aria-label="'+(toTable?'Show score table':'Show standings graph')+'">'
     +(toTable
       ?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 4v16M15.5 4v16"/></svg>Table'
       :'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Graph')
-    +'</button></div>';
-   if(toTable)h+='<div class="chart'+(flipAnim?' flipIn':'')+'">'+t3.map(function(v,i){var bp=v>0?(18+v/mx2*58)/76:5/76;return '<div class="col"><div class="spacer"></div><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'" alt="'+CHARS[i]+' character">'+pill(i)+'<div class="bar" style="--p:'+bp+';background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div><div class="score" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>';
+    +'</button></span></div>';
+   if(toTable)h+='<div class="chart'+(flipAnim?' flipIn':'')+'">'+t3.map(function(v,i){var bp=v>0?(18+v/mx2*58)/76:5/76;return '<div class="col"><div class="spacer"></div><img style="--d:'+(i*0.35)+'s" src="'+ASSETS[CHARS[i]]+'\" alt="'+CHARS[i]+' character">'+pill(i)+'<div class="bar" style="--p:'+bp+';background:'+(v<0?'#e4572e':BARCOLORS[i])+'"></div><div class="score" data-count="'+v+'">'+fmt(v)+'</div></div>'}).join('')+'</div>';
    else h+=sheetHTML(t3);
    flipAnim=false;
    h+=foot(primaryBtn,
@@ -2247,14 +2341,20 @@ function render(){
   }
  }
  else if(S.screen==='edit'){
+  /* Fix a finished round: each player's call (1-8) and tricks won,
+     with the round score each pair would give shown live. Saving
+     needs the tricks to total exactly 13; Cancel (or Back) asks
+     before discarding unsaved changes. */
   var e=S.edit;
-  h=scr+backBar('Edit round')+'<h1 class="round">ROUND '+(e.idx+1)+'</h1><div class="sub">Edit calls · tricks</div><div class="rows">';
+  h=scr+backBar('Edit round')+'<h1 class="round">ROUND '+(e.idx+1)+'</h1><div class="sub">'+(e.distributed?'Distributed round · fix it':'Edit calls · tricks')+'</div><div class="rows">';
   for(var k=0;k<4;k++){
-   h+='<div class="row" style="grid-template-columns:calc(15*var(--u)) minmax(0,1fr) calc(34*var(--u))"><img style="--d:'+(k*0.35)+'s;width:calc(15*var(--u));height:calc(17*var(--u))" src="'+ASSETS[CHARS[k]]+'" alt="'+CHARS[k]+' character"><div class="mid">'+pill(k)+'<div class="tag">Call · Won</div></div>'
-   +'<div class="editPair"><div><div class="box small'+(popKey==='ecalls'+k?' pop':'')+'">'+e.calls[k]+'</div>'+stepHTML('ecalls',k)+'</div><div><div class="box small'+(popKey==='ewon'+k?' pop':'')+'">'+e.won[k]+'</div>'+stepHTML('ewon',k)+'</div></div></div>';
+   var esc2=score(e.calls[k],e.won[k]);
+   h+='<div class="row"><img style="--d:'+(k*0.35)+'s" src="'+ASSETS[CHARS[k]]+'\" alt="'+CHARS[k]+' character"><div class="mid">'+pill(k)+'<div class="tag" style="color:'+(esc2<0?'#ff0909':'#5d7d4f')+'">Score '+fmt(esc2)+'</div></div>'
+   +'<div class="editPair"><div><div class="editLab">Call</div><div class="box small'+(popKey==='ecalls'+k?' pop':'')+'">'+e.calls[k]+'</div>'+stepHTML('ecalls',k)+'</div><div><div class="editLab">Won</div><div class="box small'+(popKey==='ewon'+k?' pop':'')+'">'+e.won[k]+'</div>'+stepHTML('ewon',k)+'</div></div></div>';
   }
   var et=e.won.reduce(function(a,b){return a+b},0);
-  h+='</div>'+foot('<button class="btn" data-act="saveEdit" '+(et===13?'':'disabled')+'>SAVE</button><div class="hint"'+(et>13?' style="color:#ff0909"':'')+'>Tricks total '+et+' / 13</div>')+'</div>';
+  h+='</div>'+foot('<div class="editFootBtns"><button class="btn2" data-act="cancelEdit">Cancel</button><button class="btn" data-act="saveEdit" '+(et===13?'':'disabled')+'>Save</button></div>'
+   +'<div class="hint"'+(et!==13?' style="color:#ff0909"':'')+'>Tricks total '+et+' / 13'+(et===13?'':' · must total 13')+'</div>')+'</div>';
  }
  else if(S.screen==='champions'){
   var t5=totals(),state5=tieState(t5),order=state5.order;
@@ -2275,7 +2375,7 @@ function render(){
     var rank=state5.ranks[p];
     var joint=rank===0&&order.filter(function(q){return state5.ranks[q]===0}).length>1;
     var title=joint?'JOINT CHAMPION':RANK_TITLES[rank];
-    return '<div class="champSlide" aria-label="Rank '+(rank+1)+', '+title+', '+esc(displayName(p))+', '+fmt(t5[p])+'"><img class="champChar" draggable="false" src="'+ASSETS[CHARS[p]]+'" alt="'+CHARS[p]+' character"><div class="champCard"><div class="title">'+title+'</div><div class="medalRow"><span class="rankBadge'+(rank===3?' socks':'')+'" role="img" aria-label="'+['gold medal','silver medal','bronze medal','socks'][rank]+'">'+RANK_BADGES[rank]+'</span><span class="rankScore" data-champ-score="'+t5[p]+'">'+fmt(t5[p])+'</span></div><div class="champName">'+esc(displayName(p))+'</div></div></div>'}).join('')
+    return '<div class="champSlide" aria-label="Rank '+(rank+1)+', '+title+', '+esc(displayName(p))+', '+fmt(t5[p])+'"><img class="champChar" draggable="false" src="'+ASSETS[CHARS[p]]+'\" alt="'+CHARS[p]+' character"><div class="champCard"><div class="title">'+title+'</div><div class="medalRow"><span class="rankBadge'+(rank===3?' socks':'')+'" role="img" aria-label="'+['gold medal','silver medal','bronze medal','socks'][rank]+'">'+RANK_BADGES[rank]+'</span><span class="rankScore" data-champ-score="'+t5[p]+'">'+fmt(t5[p])+'</span></div><div class="champName">'+esc(displayName(p))+'</div></div></div>'}).join('')
   +'</div>'
   +foot(dots(4,S.champ,'champDot')+'<button class="btn" data-act="rematchAsk">Rematch</button>',
     '<button class="historyBtn" data-act="gameHistory" aria-label="Game history — this game’s score table"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 4v16M15.5 4v16"/></svg>Game history</button>'
@@ -2286,7 +2386,7 @@ function render(){
  if(S.modal==='tricksCap'){
   /* Blocked increase: gamified popup, dismiss via GOT IT or tapping anywhere. */
   var capTot=(S.edit?S.edit.won:(S.cur?S.cur.won:[13])).reduce(function(a,b){return a+b},0);
-  h+='<div class="modal" data-act="modalNo"><div class="modalCard capCard" role="alertdialog" aria-label="Too many tricks, '+capTot+' of 13"><img class="capChar" src="'+ASSETS[CHARS[capPlayer]]+'" alt=""><h2>Too many tricks!</h2><div class="capTotal" aria-hidden="true">'+capTot+' / 13</div><button class="btn" data-act="modalNo">Got it</button></div></div>'}
+  h+='<div class="modal" data-act="modalNo"><div class="modalCard capCard" role="alertdialog" aria-label="Too many tricks, '+capTot+' of 13"><img class="capChar" src="'+ASSETS[CHARS[capPlayer]]+'\" alt=""><h2>Too many tricks!</h2><div class="capTotal" aria-hidden="true">'+capTot+' / 13</div><button class="btn" data-act="modalNo">Got it</button></div></div>'}
  else if(S.modal==='lowBids'&&S.cur){
   /* Low bids: the title states the total, then one card per option
      with its consequence on one line. Exactly 9 offers all three —
@@ -2315,7 +2415,7 @@ function render(){
   var firstMinus=firstMinuses();
   h+='<div class="modal"><div class="modalCard allUnderCard" role="alertdialog" aria-modal="true" aria-labelledby="allUnderTitle" aria-describedby="allUnderDesc"><h2 id="allUnderTitle">All players underbid!</h2>'
   +'<p id="allUnderDesc">Every player has missed a call at least once — all four now have a minus score. Continue this match, or restart it?</p>'
-  +'<div class="underScores">'+[0,1,2,3].map(function(i){var m=firstMinus[i]||{round:S.rounds.length-1,score:0};return '<div class="underScore"><img src="'+ASSETS[CHARS[i]]+'" alt="">'+pill(i)+'<span class="underVal">'+fmt(m.score)+'</span><span class="underRound">Round '+(m.round+1)+'</span></div>'}).join('')+'</div>'
+  +'<div class="underScores">'+[0,1,2,3].map(function(i){var m=firstMinus[i]||{round:S.rounds.length-1,score:0};return '<div class="underScore"><img src="'+ASSETS[CHARS[i]]+'\" alt="">'+pill(i)+'<span class="underVal">'+fmt(m.score)+'</span><span class="underRound">Round '+(m.round+1)+'</span></div>'}).join('')+'</div>'
   +'<div class="bidChoices">'
   +'<button class="bidChoice continueMatch" data-act="allUnderbidContinue"><span class="bidChoiceIcon" aria-hidden="true">→</span><span class="bidChoiceText"><span class="bidChoiceLabel">Continue match</span><span class="bidChoiceSub">Keep these scores · Round '+(S.rounds.length+1)+' next</span></span></button>'
   +'<button class="bidChoice restartMatch" data-act="allUnderbidRestart"><span class="bidChoiceIcon" aria-hidden="true">↻</span><span class="bidChoiceText"><span class="bidChoiceLabel">Restart match</span><span class="bidChoiceSub">Same players &amp; settings · Round 1</span></span></button>'
@@ -2324,6 +2424,22 @@ function render(){
   h+=tiebreakHTML()}
  else if(S.modal==='info'){
   h+=gameInfoHTML()}
+ else if(S.modal==='editConfirm'&&S.edit&&S.rounds[S.edit.idx]){
+  /* Editing an earlier round (or a finished match) moves every
+     later total: show old -> new totals and confirm before saving.
+     Standings, tiebreakers and the champion all recompute from the
+     corrected sheet. */
+  var eo=S.rounds[S.edit.idx],etOld=totals(),etNew=etOld.map(function(v,j){return v-roundScore(eo,j)+score(S.edit.calls[j],S.edit.won[j])});
+  var later=S.rounds.length-1-S.edit.idx;
+  h+='<div class="modal"><div class="modalCard" role="alertdialog" aria-modal="true" aria-labelledby="editConfirmTitle"><h2 id="editConfirmTitle">Update Round '+(S.edit.idx+1)+'?</h2>'
+  +'<p>'+(matchDone()?'The match is finished — saving recalculates the final standings, tiebreakers and champion.'
+     :later>0?'Rounds after this one are already scored — saving recalculates every later total, the standings and any tiebreakers.'
+     :'A round is in progress — saving recalculates the totals it is being played from, plus the standings and any tiebreakers.')+'</p>'
+  +'<div class="editTotals">'+[0,1,2,3].map(function(j){
+     return '<div class="etRow"><span class="etName">'+esc(displayName(j))+'</span><span class="etVals">'+fmt(etOld[j])+' → '+(etNew[j]!==etOld[j]?'<b>'+fmt(etNew[j])+'</b>':fmt(etNew[j]))+'</span></div>'}).join('')+'</div>'
+  +'<button class="btn" data-act="editConfirmYes">Save changes</button>'
+  +'<button class="backBtn" data-act="modalNo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>Keep editing</button>'
+  +'</div></div>'}
  else if(S.modal){
   var m=S.modal==='restart'?{t:'Restart game?',p:'This match and all its scores will be cleared, and you will go back to the home screen. Settings stay.',yes:'RESTART',act:'restartYes',no:'Keep playing'}
    :S.modal==='newgame'?{t:'New game?',p:'A match is in progress. Starting a new game will clear the player names, and its scores once the new match begins.',yes:'NEW GAME',act:'newGameYes',no:'Keep playing'}
@@ -2398,6 +2514,37 @@ function editDirty(){
  var r=S.rounds[S.edit.idx];
  return S.edit.calls.join(',')!==r.calls.join(',')||S.edit.won.join(',')!==r.won.join(',');
 }
+/* Saving an edit to an earlier round — later rounds already scored,
+   a round in progress, or a finished match — shifts later totals,
+   so it confirms first (see the editConfirm popup). Fixing the
+   latest round between rounds saves straight away. */
+function editNeedsConfirm(){
+ return editDirty()&&(S.edit.idx<S.rounds.length-1||!!S.cur||matchDone());
+}
+/* Apply a finished-round edit and land back on the score table so
+   the corrected sheet is what the table sees. Everything derived
+   recomputes from S.rounds: round scores, totals, the overall
+   graph/table, tiebreakers (stored results are voided — the ties
+   are offered again) and the champion. A distributed round that
+   actually changes becomes an ordinary played round; an unchanged
+   save leaves the round (and its distributed flag) untouched. */
+function applyEdit(){
+ var idx=S.edit.idx,orig=S.rounds[idx],dirty=editDirty();
+ if(dirty){
+  clearTiebreak();
+  S.rounds[idx]={calls:S.edit.calls.slice(),won:S.edit.won.slice()};
+  if(!S.cur){
+   if(S.rounds.length>=S.roundsTotal||made8Win())S.finished=true;
+   else if(S.finished&&S.eightWins&&orig.calls.some(function(c,j){return c===8&&orig.won[j]>=8}))
+    S.finished=false; /* the made 8 that ended the match was the mistake */
+   if(matchDone())S.champ=0; /* show the (possibly new) champion first */
+  }
+ }
+ S.edit=null;S.modal=false;overallView='table';S.screen='overall';
+ /* An edit that completes the cumulative all-minus set asks the
+    same once-per-match question before the next round. */
+ if(dirty&&!S.cur&&maybeAllUnderbid())S.modal='allUnderbid';
+}
 /* Bids gate, checked on every path toward playing the round (NEXT from
    bids, FINISH ROUND, and the tricks/preview steps a resumed save could
    land on): 10+ plays; exactly 9 opens raise / distribute / redeal;
@@ -2419,7 +2566,7 @@ function goBack(){
  else if(S.screen==='overall'){if(S.cur)S.screen='current';else if(S.returnTo==='champions'){S.returnTo='home';S.screen='champions'}else if(matchDone())S.screen='home';else S.modal='leave'}
  else if(S.screen==='tricks')S.screen='current';
  else if(S.screen==='preview')S.screen='tricks';
- else if(S.screen==='edit'){if(editDirty())S.modal='discard';else{S.edit=null;S.screen='overall'}}
+ else if(S.screen==='edit'){if(editDirty())S.modal='discard';else{S.edit=null;overallView='table';S.screen='overall'}}
  else if(S.screen==='champions')S.screen='home';
 }
 /* ---- game audio: sound effects synthesized with WebAudio, no files ----
@@ -2585,11 +2732,12 @@ function playActSound(act,i,screenBefore){
  }
  if(act==='inc'){sndStepUp();return}
  if(act==='dec'){sndStepDown();return}
- if(act==='back'||act==='modalNo'||act==='backBids'||act==='discardYes'){sndBack();return}
+ if(act==='saveEdit'&&S.modal==='editConfirm'){sndSelect();return}
+ if(act==='back'||act==='modalNo'||act==='backBids'||act==='discardYes'||act==='cancelEdit'){sndBack();return}
  if(act==='goHome'||act==='leaveYes'){sndHome();return}
  if(act==='restartYes'||act==='redealBids'||act==='allUnderbidRestart'){sndRestart();return}
  if(['setupNext','toCurrent','toPreview','finRound','finRoundYes','confirmRound','afterOverall',
-     'continueGame','newGameAsk','newGameYes','saveEdit','distributeYes','allUnderbidContinue'].indexOf(act)>=0){sndNext();return}
+     'continueGame','newGameAsk','newGameYes','saveEdit','editConfirmYes','distributeYes','allUnderbidContinue'].indexOf(act)>=0){sndNext();return}
  if(act==='share'){sfx(880,0,.12,'sine',.11);sfx(1175,.08,.12,'sine',.1);sfx(1568,.16,.2,'sine',.09);return}
  /* Graph ⇄ table flip is silent — flipping back and forth never
     repeats a sound. */
@@ -2661,7 +2809,7 @@ app.addEventListener('click',function(ev){
   else S.screen='home';
  }
  if(act==='leaveYes'){S.modal=false;S.screen='home'}
- if(act==='discardYes'){S.modal=false;S.edit=null;S.screen='overall'}
+ if(act==='discardYes'){S.modal=false;S.edit=null;overallView='table';S.screen='overall'}
  if(act==='continueGame')S.screen=continueTarget();
  /* New Game from home starts with blank name fields (the NAME
     placeholder), never the previous session's names, match length
@@ -2706,7 +2854,7 @@ app.addEventListener('click',function(ev){
      distributed final round landing on Overall first. */
   clearTiebreak();S.rounds.push({calls:S.cur.calls.slice(),won:S.cur.calls.map(function(c){return c+1}),distributed:true});
   S.cur=null;S.champ=0;S.returnTo='home';
-  S.finished=S.rounds.length>=S.roundsTotal;
+  S.finished=S.rounds.length>=S.roundsTotal||made8Win();
   /* A distributed round scores everyone positive, so it can only
      surface a cumulative all-minus state an edit left pending. */
   S.modal=maybeAllUnderbid()?'allUnderbid':false;
@@ -2722,7 +2870,7 @@ app.addEventListener('click',function(ev){
  if(act==='finRoundYes'&&S.cur){S.modal=false;if(!bidsGate()){if(!S.cur.tricksTouched)S.cur.won=S.cur.calls.slice();S.screen='tricks';S.cur.active=(dealerFor(S.cur.round)+1)%4}}
  if(act==='toPreview'){if(!bidsGate())S.screen='preview'}
  if(act==='confirmRound'&&!bidsGate()){clearTiebreak();S.rounds.push({calls:S.cur.calls.slice(),won:S.cur.won.slice()});
-  var made8=S.eightWins&&S.cur.calls.some(function(c,j){return c===8&&S.cur.won[j]>=8});
+  var made8=made8Win();
   S.cur=null;S.champ=0;S.returnTo='home';
   /* Every round — final and made-8 match-winner included — lands on
      Overall first; SEE THE CHAMPIONS there leads on to Champions. */
@@ -2750,11 +2898,11 @@ app.addEventListener('click',function(ev){
  /* Game history: this game's overall score table, opened from
     Champions. Back (or SEE THE CHAMPIONS) returns to Champions. */
  if(act==='gameHistory'){overallView='table';flipAnim=true;S.returnTo='champions';S.screen='overall'}
- if(act==='editRound'){S.edit={idx:i,calls:S.rounds[i].calls.slice(),won:S.rounds[i].won.slice()};S.screen='edit'}
- if(act==='saveEdit'){clearTiebreak();S.rounds[S.edit.idx]={calls:S.edit.calls,won:S.edit.won};S.edit=null;S.screen='overall';
-  /* An edit that completes the cumulative all-minus set asks the
-     same once-per-match question before the next round. */
-  if(!S.cur&&maybeAllUnderbid())S.modal='allUnderbid'}
+ if(act==='editRound'&&S.rounds[i]){S.edit={idx:i,calls:S.rounds[i].calls.slice(),won:S.rounds[i].won.slice(),distributed:!!S.rounds[i].distributed};S.screen='edit'}
+ if(act==='cancelEdit'){if(editDirty())S.modal='discard';else{S.edit=null;overallView='table';S.screen='overall'}}
+ if(act==='saveEdit'&&S.edit&&S.edit.won.reduce(function(a,b){return a+b},0)===13){
+  if(editNeedsConfirm())S.modal='editConfirm';else applyEdit()}
+ if(act==='editConfirmYes'&&S.edit)applyEdit();
  if(act==='finishAsk')S.modal='finish';
  if(act==='finishYes'){S.modal=false;S.cur=null;S.champ=0;S.finished=true;S.allUnderbidPending=false;S.returnTo='home';clearTiebreak();S.screen='champions'}
  if(act==='rematchAsk')S.modal='rematch';
@@ -2821,7 +2969,7 @@ document.addEventListener('keydown',function(e){
  if(stageTrans&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();dismissStageTrans();return}
  if(e.key!=='Escape')return;
  if(S.modal==='info'){S.modal=false;render();var bb=app.querySelector('.burgerBtn,.homeInfoBtn');if(bb)bb.focus()}
- else if(S.modal==='lowBids'){S.modal=false;render()}
+ else if(S.modal==='lowBids'||S.modal==='editConfirm'||S.modal==='discard'){S.modal=false;render()}
  else if(S.modal==='tiebreak'&&tieUI&&['choose','coinPick','manual','stillTied','result'].indexOf(tieUI.stage)>=0){clearTieTimers();S.modal=false;tieUI=null;render()}
  else if(menuOpen){menuOpen=false;render()}
 });
